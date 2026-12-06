@@ -4230,12 +4230,244 @@
                     </div>
                 </div>
 
-                <!-- ETAPA 8: PROGRAMACIÓN -->
-                <div id="proy-paso-8" class="kicad-etapa">
-                    <div class="kicad-etapa-numero">8</div>
-                    <h3><i class="fa-solid fa-code"></i> Programación de la XIAO RP2040</h3>
-                    <p>Se estuvo programando la XIAO para que detectara las lecturas del sensor de temperatura y del sensor de turbidez dentro del rango adecuado, activando el calentador o el filtro según correspondiera y controlando el motor a pasos del alimentador.</p>
-                </div>
+                <!-- ======================= CSS BLOQUE DE CÓDIGO ======================= -->
+<style>
+.proy-codigo-box {
+    background-color: #1e1b4b;
+    color: #f3e8ff;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    margin: 16px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(91, 33, 182, 0.15);
+}
+.proy-codigo-header {
+    background-color: #312e81;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e9d5ff;
+}
+.btn-copiar-codigo {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.25s ease;
+}
+.btn-copiar-codigo:hover {
+    background-color: var(--accent-hover);
+}
+.proy-codigo-box pre {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #f8fafc;
+}
+</style>
+
+<!-- ETAPA 8: PROGRAMACIÓN -->
+<div id="proy-paso-8" class="kicad-etapa">
+    <div class="kicad-etapa-numero">8</div>
+    <h3><i class="fa-solid fa-code"></i> Programación de la XIAO</h3>
+    <p>Se programó la <strong>Seeed Studio XIAO</strong> para leer continuamente el sensor de temperatura <code>DS18B20</code> y el sensor de turbidez, activando el calentador o el filtro mediante los relevadores según los umbrales definidos, y controlando el motor a pasos del alimentador a través del driver <code>DRV8825</code>.</p>
+
+    <div class="proy-codigo-box">
+        <div class="proy-codigo-header">
+            <span><i class="fa-solid fa-microchip"></i> Código principal (.ino)</span>
+            <button type="button" class="btn-copiar-codigo" onclick="copiarCodigoXiao(this)">
+                <i class="fa-regular fa-copy"></i> Copiar código
+            </button>
+        </div>
+        <pre><code id="codigo-xiao">#include &lt;OneWire.h&gt;
+#include &lt;DallasTemperature.h&gt;
+
+// --- Pines de sensores según el esquemático ---
+const int PIN_TEMP_DS18B20 = 3;  // GPIO3 (DS18B20)
+const int PIN_TURBIDEZ     = 1;  // GPIO1 (entrada analógica de turbidez)
+
+// --- Pines de relevadores según el esquemático ---
+const int PIN_FILTRO     = 5;    // GPIO5 -&gt; K1 -&gt; filtro
+const int PIN_CALENTADOR = 4;    // GPIO4 -&gt; K2 -&gt; calentador
+
+// --- Pines del driver DRV8825 según el esquemático ---
+const int PIN_STEP = 43;         // GPIO43 -&gt; STEP
+const int PIN_DIR  = 44;         // GPIO44 -&gt; DIR
+
+// 'true' si los relés activan con LOW o 'false' si activan con HIGH
+const bool RELE_ACTIVO_EN_BAJO = false;
+
+// 'true' para mantener el filtro encendido de forma continua
+const bool FILTRO_SIEMPRE_CONTINUO = true;
+
+// --- Umbrales de control ---
+const float TEMP_MIN_ENCENDER_CALENTADOR = 25.0; // °C
+const float TEMP_MAX_APAGAR_CALENTADOR   = 26.0; // °C
+const int   UMBRAL_TURBIDEZ_ADC          = 2200; // Lectura ADC de referencia
+
+// --- Configuración del alimentador (motor a pasos + DRV8825) ---
+const long          PASOS_POR_DOSIS        = 512;          // Ajustar según micropasos y cavidad
+const unsigned long RETARDO_PULSO_US       = 1800;         // Microsegundos entre pulsos
+const unsigned long INTERVALO_ALIMENTAR_MS = 30000UL;      // 30 s en prueba; ajustar a horas en operación
+const bool          REGRESAR_AL_TERMINAR   = true;         // Regresa a posición inicial tras dispensar
+
+OneWire oneWire(PIN_TEMP_DS18B20);
+DallasTemperature sensors(&amp;oneWire);
+
+bool estadoFiltroActual         = false;
+bool estadoCalentadorActual     = false;
+bool direccionAlimentadorActual = true;
+unsigned long ultimaAlimentacionMs = 0;
+
+void escribirRele(int pin, bool encender) {
+  if (pin &lt; 0) return;
+  if (RELE_ACTIVO_EN_BAJO) {
+    digitalWrite(pin, encender ? LOW : HIGH);
+  } else {
+    digitalWrite(pin, encender ? HIGH : LOW);
+  }
+}
+
+void aplicarActuadores(bool filtroOn, bool calentadorOn) {
+  bool filtroFinal = FILTRO_SIEMPRE_CONTINUO ? true : filtroOn;
+  bool calentadorSeguro = calentadorOn &amp;&amp; filtroFinal;
+
+  estadoFiltroActual     = filtroFinal;
+  estadoCalentadorActual = calentadorSeguro;
+
+  if (!calentadorSeguro) {
+    escribirRele(PIN_CALENTADOR, false);
+    escribirRele(PIN_FILTRO, filtroFinal);
+  } else {
+    escribirRele(PIN_FILTRO, true);
+    escribirRele(PIN_CALENTADOR, true);
+  }
+}
+
+void moverMotorPasos(long pasos, bool sentidoHorario) {
+  digitalWrite(PIN_DIR, sentidoHorario ? HIGH : LOW);
+  delayMicroseconds(50);
+
+  for (long i = 0; i &lt; pasos; i++) {
+    digitalWrite(PIN_STEP, HIGH);
+    delayMicroseconds(RETARDO_PULSO_US);
+    digitalWrite(PIN_STEP, LOW);
+    delayMicroseconds(RETARDO_PULSO_US);
+  }
+}
+
+void ejecutarCicloAlimentador() {
+  Serial.println("Alimentador: girando para dispensar...");
+  moverMotorPasos(PASOS_POR_DOSIS, direccionAlimentadorActual);
+  delay(400);
+
+  if (REGRESAR_AL_TERMINAR) {
+    Serial.println("Alimentador: regresando a posicion inicial...");
+    moverMotorPasos(PASOS_POR_DOSIS, !direccionAlimentadorActual);
+  } else {
+    direccionAlimentadorActual = !direccionAlimentadorActual;
+  }
+
+  Serial.println("Alimentador: ciclo listo.");
+}
+
+void actualizarSensoresYActuadores() {
+  sensors.requestTemperatures();
+  float tempC = sensors.getTempCByIndex(0);
+  int turbidezRaw = analogRead(PIN_TURBIDEZ);
+
+  bool tempValida = (tempC &gt; -55.0 &amp;&amp; tempC &lt; 125.0);
+  bool quiereFiltro = FILTRO_SIEMPRE_CONTINUO || (!tempValida) || (turbidezRaw &gt;= UMBRAL_TURBIDEZ_ADC);
+
+  bool quiereCalentador = estadoCalentadorActual;
+  if (!tempValida) {
+    quiereCalentador = false;
+  } else if (tempC &lt; TEMP_MIN_ENCENDER_CALENTADOR) {
+    quiereCalentador = true;
+  } else if (tempC &gt;= TEMP_MAX_APAGAR_CALENTADOR) {
+    quiereCalentador = false;
+  }
+
+  aplicarActuadores(quiereFiltro, quiereCalentador);
+
+  Serial.print("Temp: ");
+  if (tempValida) {
+    Serial.print(tempC, 2);
+    Serial.print(" C");
+  } else {
+    Serial.print("ERROR");
+  }
+  Serial.print(" | Turbidez ADC: ");
+  Serial.print(turbidezRaw);
+  Serial.print(" | Filtro: ");
+  Serial.print(estadoFiltroActual ? "ON" : "OFF");
+  Serial.print(" | Calentador: ");
+  Serial.println(estadoCalentadorActual ? "ON" : "OFF");
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("Sistema iniciado: Sensores + Reles + Alimentador (GPIO43/GPIO44)");
+
+  sensors.begin();
+
+  pinMode(PIN_FILTRO, OUTPUT);
+  pinMode(PIN_CALENTADOR, OUTPUT);
+  pinMode(PIN_STEP, OUTPUT);
+  pinMode(PIN_DIR, OUTPUT);
+
+  digitalWrite(PIN_STEP, LOW);
+  digitalWrite(PIN_DIR, LOW);
+
+  aplicarActuadores(true, false);
+
+  // Prueba inicial corta al arrancar para verificar el motor
+  ejecutarCicloAlimentador();
+  ultimaAlimentacionMs = millis();
+}
+
+void loop() {
+  actualizarSensoresYActuadores();
+
+  unsigned long ahora = millis();
+  if (ahora - ultimaAlimentacionMs &gt;= INTERVALO_ALIMENTAR_MS) {
+    ultimaAlimentacionMs = ahora;
+    ejecutarCicloAlimentador();
+  }
+
+  delay(2000);
+}</code></pre>
+    </div>
+</div>
+
+<!-- ======================= JS BOTÓN COPIAR CÓDIGO ======================= -->
+<script>
+function copiarCodigoXiao(boton) {
+    const codigo = document.getElementById('codigo-xiao').innerText;
+    navigator.clipboard.writeText(codigo).then(() => {
+        const textoOriginal = boton.innerHTML;
+        boton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
+        setTimeout(() => {
+            boton.innerHTML = textoOriginal;
+        }, 2000);
+    });
+}
+</script>
 
                 <!-- ETAPA 9: RESULTADOS, GALERÍAS Y EXPO IBERO -->
                 <div id="proy-paso-9" class="kicad-etapa">
