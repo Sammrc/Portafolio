@@ -3824,10 +3824,10 @@
         <div class="kicad-contenido-principal">
             <div class="kicad-detalle-container" style="margin-top: 0;">
                 <h1 style="border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-                    Sistema de automatización para pecera con XIAO RP2040
+                    Sistema de automatización para pecera con XIAO
                 </h1>
                 <p class="kicad-pastilla-centrada">
-                    Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos) gestionado por una <strong>Seeed Studio XIAO RP2040</strong>.
+                    Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos) gestionado por una <strong>Seeed Studio XIAO</strong>.
                 </p>
 
                 <div class="kicad-imagen-slot">
@@ -3838,7 +3838,7 @@
                 <div id="proy-paso-1" class="kicad-etapa kicad-etapa-primera">
                     <div class="kicad-etapa-numero">1</div>
                     <h3><i class="fa-solid fa-wave-square"></i> Diseño y simulación en Multisim</h3>
-                    <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores de 5 V, los diodos de rueda libre (<code>1N4007</code>) y el acondicionamiento de señal para la lectura analógica de la XIAO, verificando con cuidado el voltaje real de operación del sensor de turbidez (3.3 V o 5 V según especificaciones y pruebas).</p>
+                    <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores, los diodos (<code>1N4007</code>) y el acondicionamiento de señal para la lectura analógica de la XIAO, verificando con cuidado el voltaje real de operación de los sensores.</p>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_MULTISIM.png" alt="Esquemático y simulación del circuito en Multisim">
                     </div>
@@ -3854,7 +3854,7 @@
                 <div id="proy-paso-2" class="kicad-etapa">
                     <div class="kicad-etapa-numero">2</div>
                     <h3><i class="fa-solid fa-microchip"></i> Diseño de PCB en Altium Designer</h3>
-                    <p>Con el circuito validado, se capturó el esquemático completo en <strong>Altium Designer</strong>, se asignaron las huellas correspondientes a cada componente y se realizó el ruteado de pistas separando la etapa de control (3.3 V / 5 V / 12 V) de la etapa de potencia (127 V CA).</p>
+                    <p>Con el circuito validado, se capturó el esquemático completo en <strong>Altium Designer</strong>, se asignaron las huellas correspondientes a cada componente y se realizó el ruteado de pistas separando la etapa de control (5 V / 12 V) de la etapa de potencia (127 V CA).</p>
                     <p>Posteriormente se ejecutó el <strong>DRC</strong> para confirmar cero errores de aislamiento o pistas sin conectar, y se exportaron los archivos <strong>Gerber</strong> y <strong>NC Drill</strong> comprimidos en un archivo <code>.zip</code>.</p>
                     <div class="kicad-imagen-par">
                         <div class="kicad-imagen-item">
@@ -4029,7 +4029,7 @@
                 <div id="proy-paso-8" class="kicad-etapa">
                     <div class="kicad-etapa-numero">8</div>
                     <h3><i class="fa-solid fa-code"></i> Programación de la XIAO RP2040</h3>
-                    <p>Se estuvo programando la <strong>XIAO RP2040</strong> para que detectara las lecturas del sensor de temperatura y del sensor de turbidez dentro del rango adecuado, activando el calentador o el filtro según correspondiera y controlando el motor a pasos del alimentador.</p>
+                    <p>Se estuvo programando la XIAO para que detectara las lecturas del sensor de temperatura y del sensor de turbidez dentro del rango adecuado, activando el calentador o el filtro según correspondiera y controlando el motor a pasos del alimentador.</p>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_CODIGO.png" alt="Código de programación en la XIAO RP2040">
                     </div>
@@ -4074,7 +4074,7 @@
                             </div>
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_8.jpg" alt="Desarrollo 8">
-                                <p class="rehilete-caption">Foto 8: montaje del contenedor alimentador y cableado.</p>
+                                <p class="rehilete-caption">Foto 8: montaje y cableado.</p>
                             </div>
                         </div>
                         <div class="rehilete-controles">
