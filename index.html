@@ -3673,6 +3673,7 @@
             
         <!-- SECCIÓN PROYECTOS -->
             <!-- ======================= CSS PROYECTO PECERA ======================= -->
+<!-- ======================= CSS PROYECTO PECERA ======================= -->
 <style>
 #proyectos .kicad-etapa,
 #proyectos .proy-subtitulo { scroll-margin-top: 100px; }
@@ -3712,6 +3713,40 @@
     margin: 18px 0;
 }
 #proyectos .proy-alerta strong { color: #c2410c; }
+
+.proy-descarga-box {
+    background-color: #faf5ff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 14px 0 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.proy-descarga-info {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+.btn-descarga-archivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(91, 33, 182, 0.2);
+    transition: background-color 0.25s ease;
+}
+.btn-descarga-archivo:hover {
+    background-color: var(--accent-hover);
+}
 
 /* --- CARRUSEL / REHILETE DE FOTOS Y VIDEOS --- */
 .rehilete-contenedor {
@@ -3782,30 +3817,36 @@
 <!-- ======================= SECCIÓN PROYECTOS ======================= -->
 <section id="proyectos" class="page-section">
     <div class="trabajos-banner">
-        <h2>Proyecto: Pecera Automática</h2>
+        <h2>Proyecto: pecera automática</h2>
     </div>
 
     <div class="kicad-layout-principal">
         <div class="kicad-contenido-principal">
             <div class="kicad-detalle-container" style="margin-top: 0;">
                 <h1 style="border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-                    Sistema de Automatización para Pecera con XIAO RP2040
+                    Sistema de automatización para pecera con XIAO RP2040
                 </h1>
                 <p class="kicad-pastilla-centrada">
-                    Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos NEMA 17) gestionado por una <strong>Seeed Studio XIAO RP2040</strong>.
+                    Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos) gestionado por una <strong>Seeed Studio XIAO RP2040</strong>.
                 </p>
 
                 <div class="kicad-imagen-slot">
-                    <img src="img/PROY_PORTADA.jpg" alt="Vista general del proyecto Pecera Automática">
+                    <img src="img/PROY_PORTADA.jpg" alt="Vista general del proyecto pecera automática">
                 </div>
 
                 <!-- ETAPA 1: MULTISIM -->
                 <div id="proy-paso-1" class="kicad-etapa kicad-etapa-primera">
                     <div class="kicad-etapa-numero">1</div>
-                    <h3><i class="fa-solid fa-wave-square"></i> Diseño y Simulación en Multisim</h3>
-                    <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores de 5 V, los diodos de rueda libre (<code>1N4007</code>) y el divisor de voltaje para adaptar la señal analógica de 5 V del sensor de turbidez a los 3.3 V seguros de la XIAO.</p>
+                    <h3><i class="fa-solid fa-wave-square"></i> Diseño y simulación en Multisim</h3>
+                    <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores de 5 V, los diodos de rueda libre (<code>1N4007</code>) y el acondicionamiento de señal para la lectura analógica de la XIAO, verificando con cuidado el voltaje real de operación del sensor de turbidez (3.3 V o 5 V según especificaciones y pruebas).</p>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_MULTISIM.png" alt="Esquemático y simulación del circuito en Multisim">
+                    </div>
+                    <div class="proy-descarga-box">
+                        <span class="proy-descarga-info"><i class="fa-solid fa-file-lines"></i> <strong>Archivo esquemático de Multisim:</strong> descarga el archivo de simulación del circuito.</span>
+                        <a href="Archivos/Pecera_Multisim.ms14" download="Pecera_Multisim.ms14" class="btn-descarga-archivo">
+                            <i class="fa-solid fa-download"></i> Descargar esquemático Multisim
+                        </a>
                     </div>
                 </div>
 
@@ -3814,7 +3855,7 @@
                     <div class="kicad-etapa-numero">2</div>
                     <h3><i class="fa-solid fa-microchip"></i> Diseño de PCB en Altium Designer</h3>
                     <p>Con el circuito validado, se capturó el esquemático completo en <strong>Altium Designer</strong>, se asignaron las huellas correspondientes a cada componente y se realizó el ruteado de pistas separando la etapa de control (3.3 V / 5 V / 12 V) de la etapa de potencia (127 V CA).</p>
-                    <p>Posteriormente se ejecutó el <strong>Design Rule Check (DRC)</strong> para confirmar cero errores de aislamiento o pistas sin conectar, y se exportaron los archivos <strong>Gerber</strong> y <strong>NC Drill</strong> comprimidos en un archivo <code>.zip</code>.</p>
+                    <p>Posteriormente se ejecutó el <strong>DRC</strong> para confirmar cero errores de aislamiento o pistas sin conectar, y se exportaron los archivos <strong>Gerber</strong> y <strong>NC Drill</strong> comprimidos en un archivo <code>.zip</code>.</p>
                     <div class="kicad-imagen-par">
                         <div class="kicad-imagen-item">
                             <p><strong>Esquemático en Altium:</strong></p>
@@ -3824,6 +3865,12 @@
                             <p><strong>Diseño 2D / 3D de la PCB:</strong></p>
                             <img src="img/PROY_ALTIUM_PCB.png" alt="Diseño de la PCB en Altium Designer">
                         </div>
+                    </div>
+                    <div class="proy-descarga-box">
+                        <span class="proy-descarga-info"><i class="fa-solid fa-file-circuit-board"></i> <strong>Archivos de Altium Designer:</strong> descarga el esquemático / paquete de diseño en Altium.</span>
+                        <a href="Archivos/Pecera_Altium.zip" download="Pecera_Altium.zip" class="btn-descarga-archivo">
+                            <i class="fa-solid fa-download"></i> Descargar archivos Altium
+                        </a>
                     </div>
                 </div>
 
@@ -3844,7 +3891,7 @@
                                 <li><strong>Número de capas:</strong> 2 capas.</li>
                                 <li><strong>Cantidad:</strong> 5 placas (es el mínimo que permite pedir la plataforma).</li>
                                 <li><strong>Espesor de PCB:</strong> 1.6 mm (estándar).</li>
-                                <li><strong>Color de máscara antisoldante y acabado superficial:</strong> seleccionar el deseado (por defecto verde / HASL con plomo o sin plomo).</li>
+                                <li><strong>Color de máscara antisoldante y acabado superficial:</strong> seleccionar el deseado.</li>
                             </ul>
                         </li>
                         <li>Seleccionar el método de envío, confirmar la dirección de entrega y realizar el pago.</li>
@@ -3865,17 +3912,17 @@
                 <!-- ETAPA 4: RECEPCIÓN, VERIFICACIÓN Y BOM -->
                 <div id="proy-paso-4" class="kicad-etapa">
                     <div class="kicad-etapa-numero">4</div>
-                    <h3><i class="fa-solid fa-magnifying-glass"></i> Recepción, Verificación y Lista de Componentes</h3>
+                    <h3><i class="fa-solid fa-magnifying-glass"></i> Recepción, verificación y lista de componentes</h3>
                     <p>Al recibir las 5 placas fabricadas, antes de soldar cualquier pieza se realizó una inspección física y eléctrica:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Prueba de continuidad inicial:</strong> con el multímetro se comprobó que no existieran cortocircuitos entre pistas vecinas (especialmente entre alimentación y GND) y que las pistas críticas tuvieran continuidad.</li>
-                        <li><strong>Verificación de huellas (footprints):</strong> se presentaron físicamente los componentes sobre la PCB para confirmar que la separación entre pines, diámetros de perforación y orientación coincidieran exactamente.</li>
+                        <li><strong>Verificación de huellas:</strong> se presentaron físicamente los componentes sobre la PCB para confirmar que la separación entre pines, diámetros de perforación y orientación coincidieran exactamente con la tabla de componentes.</li>
                     </ul>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_PLACA_LLEGADA.jpg" alt="Placas recibidas de JLCPCB y verificación de huellas">
                     </div>
 
-                    <h4 id="proy-sub-4-1" class="proy-subtitulo"><span class="proy-sub-num">4.1</span> Tabla de Componentes (BOM)</h4>
+                    <h4 id="proy-sub-4-1" class="proy-subtitulo"><span class="proy-sub-num">4.1</span> Tabla de componentes (BOM)</h4>
                     <table class="tabla-medidas" style="font-size: 0.82rem;">
                         <thead>
                             <tr>
@@ -3891,27 +3938,27 @@
                             <tr><td>D1</td><td>1</td><td>1N5822 Schottky diode 3A 40V DO-201</td><td>Axial grande. Cátodo (franja) hacia F1.</td><td>Protección contra polaridad inversa en la entrada de 12 V.</td></tr>
                             <tr><td>D2, D3</td><td>2</td><td>1N4007 diode DO-41</td><td>Axial DO-41, no SMD. Franja hacia +5 V.</td><td>Diodos de rueda libre (flyback) en paralelo con bobinas de K1 y K2.</td></tr>
                             <tr><td>F1</td><td>1</td><td>MF-R300 PTC resettable fuse radial 3A 30V</td><td>Radial, 3 A / 30 V.</td><td>Fusible rearmable en entrada de 12 V contra sobrecorriente.</td></tr>
-                            <tr><td>J1, J2</td><td>2</td><td>Pin header 2.54mm 1x3 male straight</td><td>Tira macho 1x3, paso 2.54 mm.</td><td>J1 para DS18B20 (GND, datos D3, 3V3) y J2 para SEN0189 (A0).</td></tr>
+                            <tr><td>J1, J2</td><td>2</td><td>Pin header 2.54mm 1x3 male straight</td><td>Tira macho 1x3, paso 2.54 mm.</td><td>J1 para DS18B20 (GND, datos D3) y J2 para sensor de turbidez (A0).</td></tr>
                             <tr><td>J3 a J8</td><td>6</td><td>KF301-5.0-2P screw terminal block 5.08mm</td><td>Paso 5.08 mm, 2 posiciones.</td><td>Borneras para 12 V, 127 V CA y salidas a filtro y calentador.</td></tr>
                             <tr><td>K1, K2</td><td>2</td><td>SRD-05VDC-SL-C relay 5V 10A</td><td>Relé suelto Songle de 5 V (no módulo, no 12 V).</td><td>K1 conmuta el filtro (20 W) y K2 el calentador (100 W) a 127 V CA.</td></tr>
-                            <tr><td>P1</td><td>1</td><td>JST XH 2.54mm 4 pin header right angle</td><td>Conector 4 pines a 90°, paso 2.54 mm.</td><td>Conector del motor NEMA 17 (4 salidas de bobina del DRV8825).</td></tr>
+                            <tr><td>P1</td><td>1</td><td>JST XH 2.54mm 4 pin header right angle</td><td>Conector 4 pines a 90°, paso 2.54 mm.</td><td>Conector del motor a pasos (4 salidas de bobina del DRV8825).</td></tr>
                             <tr><td>Q2, Q3</td><td>2</td><td>PN2222A transistor TO-92 NPN</td><td>TO-92. Orden E-B-C (pad 1=E).</td><td>Manejan las bobinas de K1 (Q2) y K2 (Q3) activados por los optos.</td></tr>
                             <tr><td>R1, R5</td><td>2</td><td>221 ohm 1/4W 1% metal film resistor</td><td>1/4 W axial (sirve 220 Ω).</td><td>Limitan la corriente del LED interno de U3 y U4 desde D4 y D5.</td></tr>
                             <tr><td>R2, R6</td><td>2</td><td>510 ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>Resistencias de base de Q2 y Q3.</td></tr>
-                            <tr><td>R3, R7, R9</td><td>3</td><td>10k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>R3 y R7: pull-down de base. R9: parte del divisor de voltaje de A0.</td></tr>
-                            <tr><td>R4</td><td>1</td><td>20k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>Con R9 baja la señal del SEN0189 (5 V) a 3.3 V para la XIAO.</td></tr>
-                            <tr><td>R8</td><td>1</td><td>4.7k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>Pull-up del bus 1-Wire del DS18B20 (D3) hacia 3V3.</td></tr>
+                            <tr><td>R3, R7, R9</td><td>3</td><td>10k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>R3 y R7: pull-down de base. R9: parte del divisor de entrada de A0.</td></tr>
+                            <tr><td>R4</td><td>1</td><td>20k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>Con R9 acondiciona la señal analógica del sensor de turbidez hacia A0.</td></tr>
+                            <tr><td>R8</td><td>1</td><td>4.7k ohm 1/4W 1% metal film resistor</td><td>1/4 W axial.</td><td>Pull-up del bus 1-Wire del DS18B20 (D3).</td></tr>
                             <tr><td>TB</td><td>1</td><td>Schurter 0031.8201 fuse holder 5x20mm PCB</td><td>Portafusible para PCB 5x20 mm.</td><td>Portafusible de la línea de 127 V CA (filtro y calentador).</td></tr>
                             <tr><td>U1</td><td>1</td><td>Seeed Studio XIAO RP2040</td><td>Versión RP2040 (no RP2350), sin pines soldados.</td><td>Microcontrolador principal: lee sensores y controla relés y driver.</td></tr>
-                            <tr><td>U2</td><td>1</td><td>DRV8825 stepper motor driver module</td><td>Módulo de 16 pines, no A4988.</td><td>Driver del motor NEMA 17; ajustar Vref para 1.2–1.5 A.</td></tr>
-                            <tr><td>U3, U4</td><td>2</td><td>PC817 optocoupler DIP-4</td><td>DIP de 4 pines, no SOP.</td><td>Aíslan eléctricamente la XIAO (3.3 V) del circuito de relés de 5 V.</td></tr>
+                            <tr><td>U2</td><td>1</td><td>DRV8825 stepper motor driver module</td><td>Módulo de 16 pines, no A4988.</td><td>Driver del motor a pasos; ajustar Vref según el motor utilizado.</td></tr>
+                            <tr><td>U3, U4</td><td>2</td><td>PC817 optocoupler DIP-4</td><td>DIP de 4 pines, no SOP.</td><td>Aíslan eléctricamente la XIAO del circuito de relés de 5 V.</td></tr>
                             <tr><td>Extra</td><td>2</td><td>Female header 2.54mm 1x8</td><td>Hembra 1x8, paso 2.54 mm, recta.</td><td>Zócalos para U2 (se sueldan en la placa y el DRV8825 se enchufa).</td></tr>
                             <tr><td>Extra</td><td>1</td><td>LM2596 DC-DC buck converter module</td><td>Módulo de 3 A, ~43x21 mm.</td><td>Baja los 12 V a 5 V. <strong>Ajustar a 5 V ANTES de conectar.</strong></td></tr>
                             <tr><td>Extra</td><td>1</td><td>Fusible vidrio 5x20mm 2A 250V slow blow</td><td>Vidrio 5x20 mm, 2 A, 250 V, acción lenta (T).</td><td>Va dentro del portafusible TB para proteger la línea de 127 V CA.</td></tr>
-                            <tr><td>Extra</td><td>1</td><td>JST XH 2.54 4 pin cable</td><td>Conector hembra XH de 4 pines con cable.</td><td>Une P1 con las 4 terminales del motor NEMA 17.</td></tr>
+                            <tr><td>Extra</td><td>1</td><td>JST XH 2.54 4 pin cable</td><td>Conector hembra XH de 4 pines con cable.</td><td>Une P1 con las 4 terminales del motor a pasos.</td></tr>
                             <tr><td>Extra</td><td>4</td><td>M3 nylon standoff 6mm + tornillos y tuercas</td><td>Nylon, 6 mm, M3.</td><td>Elevan y fijan el módulo LM2596 sin que toque pistas.</td></tr>
                             <tr><td>Externo</td><td>1</td><td>DS18B20 waterproof temperature probe</td><td>Sonda sumergible con 3 cables.</td><td>Mide la temperatura del agua; se conecta a J1.</td></tr>
-                            <tr><td>Externo</td><td>1</td><td>DFRobot SEN0189 turbidity sensor</td><td>Módulo DFRobot con su cable.</td><td>Mide la turbidez del agua; su salida va a J2 hacia A0.</td></tr>
+                            <tr><td>Externo</td><td>1</td><td>DFRobot SEN0189 turbidity sensor</td><td>Módulo DFRobot con su cable.</td><td>Mide la turbidez del agua; revisar si opera a 3.3 V o 5 V antes de alimentar.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -3919,12 +3966,12 @@
                 <!-- ETAPA 5: SOLDADURA -->
                 <div id="proy-paso-5" class="kicad-etapa">
                     <div class="kicad-etapa-numero">5</div>
-                    <h3><i class="fa-solid fa-fire-flame-curved"></i> Soldadura y Ensamblaje</h3>
+                    <h3><i class="fa-solid fa-fire-flame-curved"></i> Soldadura y ensamblaje</h3>
                     <p>Para poblar la PCB de forma limpia y evitar obstáculos físicos con el cautín, se siguió estrictamente el orden de menor a mayor altura y las reglas establecidas en el apartado de <strong>Soldadura</strong>:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
-                        <li><strong>Primero componentes bajos y pequeños:</strong> resistencias, diodos (<code>1N4007</code>, <code>1N5822</code>), optoacopladores (<code>PC817</code>), transistores (<code>2N2222A</code>), zócalos hembra y la <strong>XIAO RP2040</strong>. Esto evita que la altura de piezas grandes estorbe al soldar.</li>
+                        <li><strong>Primero componentes pequeños y de menor altura:</strong> resistencias, diodos (<code>1N4007</code>, <code>1N5822</code>), componentes SMD (si aplica), optoacopladores (<code>PC817</code>), transistores (<code>2N2222A</code>), zócalos hembra y la <strong>XIAO RP2040</strong>. Así la altura de los componentes grandes no afecta ni estorba al soldar.</li>
                         <li><strong>Después componentes altos:</strong> capacitores electrolíticos, conector JST, portafusible, relevadores (<code>K1</code>, <code>K2</code>) y borneras de tornillo (<code>J3–J8</code>).</li>
-                        <li><strong>Buenas prácticas:</strong> limpieza previa con alcohol isopropílico, uso de flux, temperatura controlada del cautín (600–660 °F), respeto estricto de la polaridad en diodos y capacitores, e inspección visual de cada cono de soldadura.</li>
+                        <li><strong>Reglas del apartado de soldadura:</strong> limpieza previa con alcohol isopropílico, uso de flux, temperatura controlada del cautín, respeto de polaridad e inspección visual de cada unión.</li>
                     </ul>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_SOLDADURA.jpg" alt="Proceso de soldadura de componentes en la PCB">
@@ -3934,90 +3981,154 @@
                 <!-- ETAPA 6: PRUEBAS ELÉCTRICAS Y SEGURIDAD -->
                 <div id="proy-paso-6" class="kicad-etapa">
                     <div class="kicad-etapa-numero">6</div>
-                    <h3><i class="fa-solid fa-bolt"></i> Pruebas Eléctricas y Seguridad</h3>
+                    <h3><i class="fa-solid fa-bolt"></i> Pruebas eléctricas y seguridad</h3>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
-                        <li><strong>Pruebas de continuidad (sin energía):</strong> se verificaron todas las soldaduras, pistas y terminales con el multímetro para descartar soldaduras frías o cortocircuitos.</li>
-                        <li><strong>Prueba en baja tensión (12 V y 5 V):</strong> con una fuente de poder de laboratorio se alimentó la etapa de <strong>12 V</strong> y se comprobó la salida del módulo regulador <strong>LM2596</strong> a exactamente <strong>5 V</strong> antes de alimentar los relevadores (12 V / 5 V según etapa), la XIAO (3.3 V internos) y los sensores con sus voltajes correspondientes.</li>
-                        <li><strong>Prueba de potencia (127 V CA):</strong> una vez validada la parte lógica, se conectó directamente la línea de <strong>127 V CA</strong> para probar la conmutación del filtro y del calentador a través de los relevadores <code>K1</code> y <code>K2</code>.</li>
+                        <li><strong>Pruebas de continuidad (sin energía):</strong> se verificaron todas las soldaduras, componentes y pistas con el multímetro para comprobar continuidad y descartar cortocircuitos o uniones falsas.</li>
+                        <li><strong>Prueba en baja tensión (12 V y 5 V):</strong> con una fuente de poder de laboratorio se alimentó la etapa de <strong>12 V</strong> y se comprobó la salida del regulador <strong>LM2596</strong> a <strong>5 V</strong> antes de alimentar los relevadores, la XIAO y los sensores con sus voltajes correspondientes (verificando previamente si el sensor de turbidez trabaja a 3.3 V o 5 V).</li>
+                        <li><strong>Prueba de potencia (127 V CA):</strong> una vez validada la parte de control, se probó directamente con la línea de <strong>127 V CA</strong> la etapa correspondiente al filtro y al calentador.</li>
                     </ol>
 
                     <div class="proy-alerta">
-                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Observaciones críticas de seguridad:</strong><br>
-                        • <strong>Nunca realices pruebas sobre superficies conductoras</strong> (mesas metálicas o con restos de estaño), ya que las terminales expuestas por la parte inferior de la placa pueden hacer contacto y provocar un <strong>cortocircuito</strong>.<br>
-                        • <strong>Nunca sostengas la placa con la mano</strong> mientras esté energizada (y menos con 127 V CA conectados), por riesgo de choque eléctrico o corto.<br>
-                        • Coloca siempre la PCB sobre una <strong>superficie aislante</strong> (madera, tapete de silicón o plástico) o utiliza separadores de nylon.
+                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Observaciones de seguridad:</strong><br>
+                        • <strong>No hagas pruebas en lugares donde pueda haber continuidad por la parte de abajo</strong>, ya que se puede generar un <strong>cortocircuito</strong>.<br>
+                        • <strong>No agarres la placa con la mano</strong> durante las pruebas energizadas, ya que sucede lo mismo (riesgo de cortocircuito o descarga).<br>
+                        • Coloca siempre la placa sobre una <strong>superficie que no haga continuidad</strong> (superficie aislante).
                     </div>
 
                     <div class="kicad-imagen-slot">
-                        <img src="img/PROY_PRUEBAS.jpg" alt="Pruebas eléctricas con fuente de poder y multímetro sobre superficie aislante">
+                        <img src="img/PROY_PRUEBAS.jpg" alt="Pruebas eléctricas con fuente de poder sobre superficie aislante">
                     </div>
                 </div>
 
-                <!-- ETAPA 7: PROGRAMACIÓN -->
+                <!-- ETAPA 7: DISEÑO EN SOLIDWORKS DEL ALIMENTADOR -->
                 <div id="proy-paso-7" class="kicad-etapa">
                     <div class="kicad-etapa-numero">7</div>
-                    <h3><i class="fa-solid fa-code"></i> Programación de la XIAO RP2040</h3>
-                    <p>Se programó la <strong>Seeed Studio XIAO RP2040</strong> para leer continuamente el sensor de temperatura <code>DS18B20</code> (pin <code>D3</code>) y el sensor de turbidez <code>SEN0189</code> (pin analógico <code>A0</code>). Cuando la lectura sale del rango adecuado, el microcontrolador activa los optoacopladores correspondientes para encender el calentador o el filtro, además de controlar los pasos del motor <strong>NEMA 17</strong> mediante el driver <code>DRV8825</code> para dosificar el alimento.</p>
-                    <div class="kicad-imagen-slot">
-                        <img src="img/PROY_CODIGO.png" alt="Código de programación de la XIAO RP2040">
+                    <h3><i class="fa-solid fa-cube"></i> Diseño en SolidWorks del contenedor alimentador</h3>
+                    <p>Se diseñó específicamente en <strong>SolidWorks</strong> un contenedor alimentador adaptado a las medidas y necesidades de la pecera para acoplarse con el motor a pasos y dosificar el alimento de forma ordenada.</p>
+
+                    <div class="kicad-imagen-par">
+                        <div class="kicad-imagen-item">
+                            <p><strong>Modelo CAD en SolidWorks:</strong></p>
+                            <img src="img/PROY_SOLIDWORKS_CAD.png" alt="Diseño en SolidWorks del contenedor alimentador">
+                        </div>
+                        <div class="kicad-imagen-item">
+                            <p><strong>Pieza impresa en 3D:</strong></p>
+                            <img src="img/PROY_SOLIDWORKS_IMPRESO.jpg" alt="Contenedor alimentador impreso en 3D">
+                        </div>
+                    </div>
+
+                    <div class="proy-descarga-box">
+                        <span class="proy-descarga-info"><i class="fa-solid fa-file-arrow-down"></i> <strong>Archivo CAD del alimentador:</strong> descarga el modelo diseñado para la pecera.</span>
+                        <a href="Archivos/Alimentador_Pecera.SLDPRT" download="Alimentador_Pecera.SLDPRT" class="btn-descarga-archivo">
+                            <i class="fa-solid fa-download"></i> Descargar archivo SolidWorks
+                        </a>
                     </div>
                 </div>
 
-                <!-- ETAPA 8: RESULTADOS, GALERÍAS Y EXPO IBERO -->
+                <!-- ETAPA 8: PROGRAMACIÓN -->
                 <div id="proy-paso-8" class="kicad-etapa">
                     <div class="kicad-etapa-numero">8</div>
-                    <h3><i class="fa-solid fa-trophy"></i> Resultados y Presentación en Expo Ibero</h3>
-                    <p>Tras completar las pruebas de sensores, potencia y programación, el sistema funcionó de manera estable y autónoma. El proyecto final fue presentado con éxito en <strong>Expo Ibero</strong>.</p>
+                    <h3><i class="fa-solid fa-code"></i> Programación de la XIAO RP2040</h3>
+                    <p>Se estuvo programando la <strong>XIAO RP2040</strong> para que detectara las lecturas del sensor de temperatura y del sensor de turbidez dentro del rango adecuado, activando el calentador o el filtro según correspondiera y controlando el motor a pasos del alimentador.</p>
+                    <div class="kicad-imagen-slot">
+                        <img src="img/PROY_CODIGO.png" alt="Código de programación en la XIAO RP2040">
+                    </div>
+                </div>
 
-                    <h4 id="proy-sub-8-1" class="proy-subtitulo"><span class="proy-sub-num">8.1</span> Galería del Desarrollo (Rehilete)</h4>
+                <!-- ETAPA 9: RESULTADOS, GALERÍAS Y EXPO IBERO -->
+                <div id="proy-paso-9" class="kicad-etapa">
+                    <div class="kicad-etapa-numero">9</div>
+                    <h3><i class="fa-solid fa-trophy"></i> Resultados y presentación en Expo Ibero</h3>
+                    <p>Cuando el sistema estuvo listo y validado, se presentó en <strong>Expo Ibero</strong>.</p>
+
+                    <h4 id="proy-sub-9-1" class="proy-subtitulo"><span class="proy-sub-num">9.1</span> Galería de fotos del desarrollo (8 espacios)</h4>
                     <div class="rehilete-contenedor" data-rehilete="desarrollo">
                         <div class="rehilete-pista">
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_1.jpg" alt="Desarrollo 1">
-                                <p class="rehilete-caption">1. Inspección inicial de la PCB fabricada en JLCPCB.</p>
+                                <p class="rehilete-caption">Foto 1: diseño y pruebas iniciales.</p>
                             </div>
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_2.jpg" alt="Desarrollo 2">
-                                <p class="rehilete-caption">2. Soldadura de componentes de menor altura.</p>
+                                <p class="rehilete-caption">Foto 2: PCB recibida y revisión de huellas.</p>
                             </div>
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_3.jpg" alt="Desarrollo 3">
-                                <p class="rehilete-caption">3. Ensamblaje completo de borneras, relés y módulos.</p>
+                                <p class="rehilete-caption">Foto 3: soldadura de componentes pequeños.</p>
                             </div>
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_4.jpg" alt="Desarrollo 4">
-                                <p class="rehilete-caption">4. Pruebas de voltaje y calibración del LM2596 a 5 V.</p>
+                                <p class="rehilete-caption">Foto 4: soldadura de relevadores y borneras.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_DEV_5.jpg" alt="Desarrollo 5">
+                                <p class="rehilete-caption">Foto 5: pruebas de continuidad.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_DEV_6.jpg" alt="Desarrollo 6">
+                                <p class="rehilete-caption">Foto 6: verificación de 12 V y regulador a 5 V.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_DEV_7.jpg" alt="Desarrollo 7">
+                                <p class="rehilete-caption">Foto 7: pruebas con 127 V CA, filtro y calentador.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_DEV_8.jpg" alt="Desarrollo 8">
+                                <p class="rehilete-caption">Foto 8: montaje del contenedor alimentador y cableado.</p>
                             </div>
                         </div>
                         <div class="rehilete-controles">
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('desarrollo', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
-                            <span class="rehilete-indicador" id="ind-desarrollo">1 / 4</span>
+                            <span class="rehilete-indicador" id="ind-desarrollo">1 / 8</span>
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('desarrollo', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
 
-                    <h4 id="proy-sub-8-2" class="proy-subtitulo"><span class="proy-sub-num">8.2</span> Resultados Finales, Videos y Expo Ibero (Rehilete)</h4>
+                    <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Resultados finales, videos y Expo Ibero (8 espacios)</h4>
                     <div class="rehilete-contenedor" data-rehilete="resultados">
                         <div class="rehilete-pista">
                             <div class="rehilete-slide">
-                                <img src="img/PROY_RES_1.jpg" alt="Pecera automática terminada">
-                                <p class="rehilete-caption">1. Sistema completo instalado en la pecera.</p>
+                                <img src="img/PROY_RES_1.jpg" alt="Resultado 1">
+                                <p class="rehilete-caption">1. Sistema completo armado y funcionando.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_RES_2.jpg" alt="Resultado 2">
+                                <p class="rehilete-caption">2. Integración con la pecera y sensores.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_RES_3.jpg" alt="Resultado 3">
+                                <p class="rehilete-caption">3. Contenedor alimentador en operación.</p>
                             </div>
                             <div class="rehilete-slide">
                                 <video controls muted playsinline>
                                     <source src="Videos/PROY_VIDEO_1.mp4" type="video/mp4">
                                     Tu navegador no soporta video HTML5.
                                 </video>
-                                <p class="rehilete-caption">2. Video de funcionamiento: sensores, relés y alimentador.</p>
+                                <p class="rehilete-caption">4. Video: control de temperatura y calentador.</p>
                             </div>
                             <div class="rehilete-slide">
-                                <img src="img/PROY_EXPO_IBERO.jpg" alt="Presentación en Expo Ibero">
-                                <p class="rehilete-caption">3. Presentación del proyecto en Expo Ibero.</p>
+                                <video controls muted playsinline>
+                                    <source src="Videos/PROY_VIDEO_2.mp4" type="video/mp4">
+                                    Tu navegador no soporta video HTML5.
+                                </video>
+                                <p class="rehilete-caption">5. Video: detección de turbidez, filtro y alimentador.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_EXPO_1.jpg" alt="Expo Ibero 1">
+                                <p class="rehilete-caption">6. Stand y montaje en Expo Ibero.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_EXPO_2.jpg" alt="Expo Ibero 2">
+                                <p class="rehilete-caption">7. Demostración del proyecto en Expo Ibero.</p>
+                            </div>
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_EXPO_3.jpg" alt="Expo Ibero 3">
+                                <p class="rehilete-caption">8. Cierre y presentación en Expo Ibero.</p>
                             </div>
                         </div>
                         <div class="rehilete-controles">
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
-                            <span class="rehilete-indicador" id="ind-resultados">1 / 3</span>
+                            <span class="rehilete-indicador" id="ind-resultados">1 / 8</span>
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
@@ -4027,7 +4138,7 @@
 
         <!-- ÍNDICE LATERAL DERECHO PROYECTO -->
         <aside class="kicad-indice-lateral indice-multisim indice-proyecto">
-            <h4><i class="fa-solid fa-list-ul"></i> Índice Proyecto</h4>
+            <h4><i class="fa-solid fa-list-ul"></i> Índice proyecto</h4>
             <ul class="indice-jerarquico">
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-1"><span class="indice-num">1</span> Multisim</a></li>
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-2"><span class="indice-num">2</span> Altium Designer</a></li>
@@ -4044,13 +4155,14 @@
                     </ul>
                 </li>
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-5"><span class="indice-num">5</span> Soldadura</a></li>
-                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-6"><span class="indice-num">6</span> Pruebas y Seguridad</a></li>
-                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-7"><span class="indice-num">7</span> Programación XIAO</a></li>
+                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-6"><span class="indice-num">6</span> Pruebas y seguridad</a></li>
+                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-7"><span class="indice-num">7</span> SolidWorks alimentador</a></li>
+                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-8"><span class="indice-num">8</span> Programación XIAO</a></li>
                 <li>
-                    <a href="#proyectos" class="indice-paso" data-destino="proy-paso-8"><span class="indice-num">8</span> Resultados y Expo</a>
+                    <a href="#proyectos" class="indice-paso" data-destino="proy-paso-9"><span class="indice-num">9</span> Resultados y Expo Ibero</a>
                     <ul class="indice-sub">
-                        <li><a href="#proyectos" data-destino="proy-sub-8-1">8.1 Galería desarrollo</a></li>
-                        <li><a href="#proyectos" data-destino="proy-sub-8-2">8.2 Resultados y videos</a></li>
+                        <li><a href="#proyectos" data-destino="proy-sub-9-1">9.1 Galería desarrollo</a></li>
+                        <li><a href="#proyectos" data-destino="proy-sub-9-2">9.2 Resultados y videos</a></li>
                     </ul>
                 </li>
             </ul>
