@@ -3815,11 +3815,207 @@
 </style>
 
 <!-- ======================= SECCIÓN PROYECTOS ======================= -->
+<!-- ======================= CSS PROYECTO PECERA ======================= -->
+<style>
+#proyectos .kicad-etapa,
+#proyectos .proy-subtitulo { scroll-margin-top: 100px; }
+
+#proyectos .kicad-etapa h4.proy-subtitulo {
+    margin: 26px 0 12px 0;
+    padding-top: 14px;
+    border-top: 2px dashed var(--accent-light);
+    font-size: 1.06rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#proyectos .proy-sub-num {
+    background-color: var(--accent-light);
+    color: var(--accent-hover);
+    border-radius: 8px;
+    padding: 2px 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+#proyectos .kicad-etapa code {
+    background-color: #f3e8ff;
+    color: var(--accent-hover);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.88em;
+}
+
+#proyectos .proy-alerta {
+    background-color: #fff7ed;
+    border: 1.5px solid #fdba74;
+    border-left: 4px solid #ea580c;
+    border-radius: 20px;
+    padding: 18px 22px;
+    font-size: 0.92rem;
+    margin: 18px 0;
+}
+
+#proyectos .proy-alerta strong { color: #c2410c; }
+
+/* --- TAMAÑO UNIFORME PARA FOTOS Y VIDEOS EN PROYECTOS --- */
+#proyectos .kicad-imagen-slot {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+#proyectos .kicad-imagen-slot img,
+#proyectos .kicad-imagen-slot video,
+#proyectos .kicad-imagen-item img,
+#proyectos .kicad-imagen-item video {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    background-color: #faf5ff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+#proyectos .kicad-imagen-item {
+    width: 100%;
+    text-align: center;
+}
+
+.proy-descarga-box {
+    background-color: #faf5ff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 16px 0 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.proy-descarga-info {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.btn-descarga-archivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(91, 33, 182, 0.2);
+    transition: background-color 0.25s ease;
+}
+
+.btn-descarga-archivo:hover {
+    background-color: var(--accent-hover);
+}
+
+/* --- CARRUSEL / REHILETE DE FOTOS Y VIDEOS --- */
+#proyectos .rehilete-contenedor {
+    position: relative;
+    background-color: #faf5ff;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    padding: 18px;
+    margin: 18px 0 28px 0;
+    overflow: hidden;
+}
+
+#proyectos .rehilete-pista {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+#proyectos .rehilete-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#proyectos .rehilete-slide img,
+#proyectos .rehilete-slide video {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 14px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-color);
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+#proyectos .rehilete-caption {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    margin: 0;
+}
+
+#proyectos .rehilete-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+#proyectos .rehilete-btn {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color 0.25s ease;
+}
+
+#proyectos .rehilete-btn:hover { background-color: var(--accent-hover); }
+
+#proyectos .rehilete-indicador {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+@media (max-width: 600px) {
+    #proyectos .kicad-imagen-slot img,
+    #proyectos .kicad-imagen-slot video,
+    #proyectos .kicad-imagen-item img,
+    #proyectos .kicad-imagen-item video,
+    #proyectos .rehilete-slide img,
+    #proyectos .rehilete-slide video {
+        height: 240px;
+    }
+}
+</style>
+
+<!-- ======================= SECCIÓN PROYECTOS ======================= -->
 <section id="proyectos" class="page-section">
     <div class="trabajos-banner">
         <h2>Proyecto: pecera automática</h2>
     </div>
-
     <div class="kicad-layout-principal">
         <div class="kicad-contenido-principal">
             <div class="kicad-detalle-container" style="margin-top: 0;">
@@ -3829,7 +4025,6 @@
                 <p class="kicad-pastilla-centrada">
                     Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos) gestionado por una <strong>Seeed Studio XIAO</strong>.
                 </p>
-
                 <div class="kicad-imagen-slot">
                     <img src="img/PROY_PORTADA.jpg" alt="Vista general del proyecto pecera automática">
                 </div>
@@ -3879,7 +4074,6 @@
                     <div class="kicad-etapa-numero">3</div>
                     <h3><i class="fa-solid fa-industry"></i> Fabricación de la PCB en China (JLCPCB)</h3>
                     <p>Para obtener un acabado profesional con máscara antisoldante, serigrafía y perforaciones metalizadas, se mandó a fabricar la placa en <a href="https://cart.jlcpcb.com/es/quote?spm=jlcpcb.Public.2006" target="_blank" style="color: var(--accent-color); font-weight: 600;">JLCPCB</a>.</p>
-
                     <h4 id="proy-sub-3-1" class="proy-subtitulo"><span class="proy-sub-num">3.1</span> Instrucciones para realizar el pedido</h4>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li>Ingresar a la página de cotización de JLCPCB y seleccionar <strong>PCB/PCBA estándar</strong>.</li>
@@ -3896,14 +4090,12 @@
                         </li>
                         <li>Seleccionar el método de envío, confirmar la dirección de entrega y realizar el pago.</li>
                     </ol>
-
                     <div class="kicad-nota">
                         <strong>Datos reales del pedido:</strong><br>
                         • <strong>Cantidad recibida:</strong> 5 placas (pedido mínimo).<br>
                         • <strong>Tiempo de entrega:</strong> aproximadamente <strong>3 semanas</strong> en llegar.<br>
                         • <strong>Costo total aproximado:</strong> <strong>$487 MXN</strong> (incluyendo el costo de envío y sujeto al tipo de cambio del dólar).
                     </div>
-
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_JLCPCB.jpeg" alt="Cotización y carga de archivos Gerber en JLCPCB">
                     </div>
@@ -3920,10 +4112,8 @@
                     </ul>
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_PLACA_LLEGADA.jpeg" alt="Placas recibidas de JLCPCB y verificación de huellas">
-                  <img src="img/PROY_PLACA_LLEGADA2.jpeg" alt="Placas recibidas de JLCPCB y verificación de huellas">
-
+                        <img src="img/PROY_PLACA_LLEGADA2.jpeg" alt="Placas recibidas de JLCPCB y verificación de huellas">
                     </div>
-
                     <h4 id="proy-sub-4-1" class="proy-subtitulo"><span class="proy-sub-num">4.1</span> Tabla de componentes (BOM)</h4>
                     <table class="tabla-medidas" style="font-size: 0.82rem;">
                         <thead>
@@ -3977,21 +4167,21 @@
                     </ul>
                     <div class="kicad-imagen-slot">
                         <video controls muted playsinline>
-                                    <source src="Videos/PROY_SOLDADURA.mp4" type="video/mp4">
-                                    Tu navegador no soporta video HTML5.
-                                </video>                        
-                            <img src="img/PROY_SOLDADURA2.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                            <source src="Videos/PROY_SOLDADURA.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                        <img src="img/PROY_SOLDADURA2.jpeg" alt="Proceso de soldadura de componentes en la PCB">
                         <img src="img/PROY_SOLDADURA3.jpeg" alt="Proceso de soldadura de componentes en la PCB">
-                            <video controls muted playsinline>
-                                    <source src="Videos/PROY_SOLDADURA4.1.mp4" type="video/mp4">
-                                    Tu navegador no soporta video HTML5.
-                                </video>    
-                            <img src="img/PROY_SOLDADURA4.jpeg" alt="Proceso de soldadura de componentes en la PCB">
-                             <video controls muted playsinline>
-                                    <source src="Videos/PROY_SOLDADURA5.mp4" type="video/mp4">
-                                    Tu navegador no soporta video HTML5.
-                                </video>       
-                            <img src="img/PROY_SOLDADURA6.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                        <video controls muted playsinline>
+                            <source src="Videos/PROY_SOLDADURA4.1.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                        <img src="img/PROY_SOLDADURA4.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                        <video controls muted playsinline>
+                            <source src="Videos/PROY_SOLDADURA5.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                        <img src="img/PROY_SOLDADURA6.jpeg" alt="Proceso de soldadura de componentes en la PCB">
                     </div>
                 </div>
 
@@ -4004,24 +4194,22 @@
                         <li><strong>Prueba en baja tensión (12 V y 5 V):</strong> con una fuente de poder de laboratorio se alimentó la etapa de <strong>12 V</strong> y se comprobó la salida del regulador <strong>LM2596</strong> a <strong>5 V</strong> antes de alimentar los relevadores, la XIAO y los sensores con sus voltajes correspondientes (verificando previamente si el sensor de turbidez trabaja a 3.3 V o 5 V).</li>
                         <li><strong>Prueba de potencia (127 V CA):</strong> una vez validada la parte de control, se probó directamente con la línea de <strong>127 V CA</strong> la etapa correspondiente al filtro y al calentador.</li>
                     </ol>
-
                     <div class="proy-alerta">
                         <strong><i class="fa-solid fa-triangle-exclamation"></i> Observaciones de seguridad:</strong><br>
                         • <strong>No hagas pruebas en lugares donde pueda haber continuidad por la parte de abajo</strong>, ya que se puede generar un <strong>cortocircuito</strong>.<br>
                         • <strong>No agarres la placa con la mano</strong> durante las pruebas energizadas, ya que sucede lo mismo (riesgo de cortocircuito o descarga).<br>
                         • Coloca siempre la placa sobre una <strong>superficie que no haga continuidad</strong> (superficie aislante).
                     </div>
-
                     <div class="kicad-imagen-slot">
                         <img src="img/PROY_PRUEBAS.jpeg" alt="Pruebas eléctricas con fuente de poder sobre superficie aislante">
-                    <video controls muted playsinline>
-                                    <source src="Videos/PROY_PRUEBAS2.mp4" type="video/mp4">
-                                    Tu navegador no soporta video HTML5.
-                                </video>      
-                            <video controls muted playsinline>
-                                    <source src="Videos/PROY_PRUEBAS3.mp4" type="video/mp4">
-                                    Tu navegador no soporta video HTML5.
-                                </video>      
+                        <video controls muted playsinline>
+                            <source src="Videos/PROY_PRUEBAS2.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                        <video controls muted playsinline>
+                            <source src="Videos/PROY_PRUEBAS3.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
                     </div>
                 </div>
 
@@ -4030,13 +4218,10 @@
                     <div class="kicad-etapa-numero">7</div>
                     <h3><i class="fa-solid fa-cube"></i> Diseño en SolidWorks del contenedor alimentador</h3>
                     <p>Se diseñó específicamente en <strong>SolidWorks</strong> un contenedor alimentador adaptado a las medidas y necesidades de la pecera para acoplarse con el motor a pasos y dosificar el alimento de forma ordenada.</p>
-
-                        <div class="kicad-imagen-item">
-                            <p><strong>Pieza impresa en 3D:</strong></p>
-                            <img src="img/PROY_SOLIDWORKS_IMPRESO.jpeg" alt="Contenedor alimentador impreso en 3D">
-                        </div>
+                    <div class="kicad-imagen-item">
+                        <p><strong>Pieza impresa en 3D:</strong></p>
+                        <img src="img/PROY_SOLIDWORKS_IMPRESO.jpeg" alt="Contenedor alimentador impreso en 3D">
                     </div>
-
                     <div class="proy-descarga-box">
                         <span class="proy-descarga-info"><i class="fa-solid fa-file-arrow-down"></i> <strong>Archivo CAD del alimentador:</strong> descarga el modelo diseñado para la pecera.</span>
                         <a href="Archivos/Alimentador_Pecera.SLDPRT" download="Alimentador_Pecera.SLDPRT" class="btn-descarga-archivo">
@@ -4057,11 +4242,9 @@
                     <div class="kicad-etapa-numero">9</div>
                     <h3><i class="fa-solid fa-trophy"></i> Resultados y presentación en Expo Ibero</h3>
                     <p>Cuando el sistema estuvo listo y validado, se presentó en <strong>Expo Ibero</strong>.</p>
-
-
-                    <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Resultados finales, videos y Expo Ibero (8 espacios)</h4>
+                    <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Resultados finales, videos y Expo Ibero</h4>
                     <div class="rehilete-contenedor" data-rehilete="resultados">
-                       <div class="rehilete-pista">
+                        <div class="rehilete-pista">
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_1.jpeg" alt="Desarrollo 1">
                                 <p class="rehilete-caption">Foto 1</p>
@@ -4070,24 +4253,20 @@
                                 <img src="img/PROY_DEV_2.jpeg" alt="Desarrollo 2">
                                 <p class="rehilete-caption">Foto 2</p>
                             </div>
-                        
                             <div class="rehilete-slide">
-                                    <video controls muted playsinline>
+                                <video controls muted playsinline>
                                     <source src="Videos/PROY_DEV_3.mp4" type="video/mp4">
                                     Tu navegador no soporta video HTML5.
-                                </video>    
-<p class="rehilete-caption">Video.</p>
+                                </video>
+                                <p class="rehilete-caption">Video</p>
                             </div>
                         </div>
                         <div class="rehilete-controles">
-                            <button type="button" class="rehilete-btn" onclick="moverRehilete('desarrollo', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
-                            <span class="rehilete-indicador" id="ind-desarrollo">1 / 8</span>
-                            <button type="button" class="rehilete-btn" onclick="moverRehilete('desarrollo', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                            <span class="rehilete-indicador" id="ind-resultados">1 / 3</span>
+                            <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
-            
-                        </div>
-                        
-        
+                    </div>
                 </div>
             </div>
         </div>
@@ -4117,7 +4296,6 @@
                 <li>
                     <a href="#proyectos" class="indice-paso" data-destino="proy-paso-9"><span class="indice-num">9</span> Resultados y Expo Ibero</a>
                     <ul class="indice-sub">
-                        <li><a href="#proyectos" data-destino="proy-sub-9-1">9.1 Galería desarrollo</a></li>
                         <li><a href="#proyectos" data-destino="proy-sub-9-2">9.2 Resultados y videos</a></li>
                     </ul>
                 </li>
@@ -4130,18 +4308,32 @@
 <script>
 const estadoRehiletes = { desarrollo: 0, resultados: 0 };
 
+function sincronizarRehiletes() {
+    document.querySelectorAll('#proyectos .rehilete-contenedor').forEach(function (contenedor) {
+        const id = contenedor.dataset.rehilete;
+        const total = contenedor.querySelectorAll('.rehilete-slide').length;
+        const indicador = document.getElementById(`ind-${id}`);
+        if (indicador && total > 0) {
+            const actual = (estadoRehiletes[id] || 0) + 1;
+            indicador.textContent = `${actual} / ${total}`;
+        }
+    });
+}
+
 function moverRehilete(id, direccion) {
-    const contenedor = document.querySelector(`.rehilete-contenedor[data-rehilete="${id}"]`);
+    const contenedor = document.querySelector(`#proyectos .rehilete-contenedor[data-rehilete="${id}"]`);
     if (!contenedor) return;
     const pista = contenedor.querySelector('.rehilete-pista');
     const total = contenedor.querySelectorAll('.rehilete-slide').length;
-    estadoRehiletes[id] = (estadoRehiletes[id] + direccion + total) % total;
+    if (total === 0) return;
+    estadoRehiletes[id] = ((estadoRehiletes[id] || 0) + direccion + total) % total;
     pista.style.transform = `translateX(-${estadoRehiletes[id] * 100}%)`;
     const indicador = document.getElementById(`ind-${id}`);
     if (indicador) indicador.textContent = `${estadoRehiletes[id] + 1} / ${total}`;
 }
 
 (function () {
+    sincronizarRehiletes();
     const seccion = document.getElementById('proyectos');
     if (!seccion) return;
     const indice = seccion.querySelector('.indice-proyecto');
@@ -4183,6 +4375,8 @@ function moverRehilete(id, direccion) {
     actualizar();
 })();
 </script>
+
+            
     </main>
     <!-- FOOTER DEL SITIO -->
     <footer class="site-footer">
