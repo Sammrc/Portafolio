@@ -4030,7 +4030,7 @@
                 <!-- ETAPA 1: MULTISIM -->
                 <div id="proy-paso-1" class="kicad-etapa kicad-etapa-primera">
                     <div class="kicad-etapa-numero">1</div>
-                    <h3><i class="fa-solid fa-wave-square"></i> Diseño y simulación en Multisim</h3>
+                    <h3> Diseño y simulación en Multisim</h3>
                     <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores, los diodos (<code>1N4007</code>) y el acondicionamiento de señal para la lectura analógica de la XIAO, verificando con cuidado el voltaje real de operación de los sensores.</p>
                     <div class="kicad-imagen-slot">
                             
@@ -4041,7 +4041,7 @@
                 <!-- ETAPA 2: ALTIUM -->
                 <div id="proy-paso-2" class="kicad-etapa">
                     <div class="kicad-etapa-numero">2</div>
-                    <h3><i class="fa-solid fa-microchip"></i> Diseño de PCB en Altium Designer</h3>
+                    <h3> Diseño de PCB en Altium Designer</h3>
                     <p>Con el circuito validado, se capturó el esquemático completo en <strong>Altium Designer</strong>, se asignaron las huellas correspondientes a cada componente y se realizó el ruteado de pistas separando la etapa de control (5 V / 12 V) de la etapa de potencia (127 V CA).</p>
                     <p>Posteriormente se ejecutó el <strong>DRC</strong> para confirmar cero errores de aislamiento o pistas sin conectar, y se exportaron los archivos <strong>Gerber</strong> y <strong>NC Drill</strong> comprimidos en un archivo <code>.zip</code>.</p>
                     <div class="kicad-imagen-par">
@@ -4065,7 +4065,7 @@
                 <!-- ETAPA 3: FABRICACIÓN EN JLCPCB -->
                 <div id="proy-paso-3" class="kicad-etapa">
                     <div class="kicad-etapa-numero">3</div>
-                    <h3><i class="fa-solid fa-industry"></i> Fabricación de la PCB en China (JLCPCB)</h3>
+                    <h3> Fabricación de la PCB en China (JLCPCB)</h3>
                     <p>Para obtener un acabado profesional con máscara antisoldante, serigrafía y perforaciones metalizadas, se mandó a fabricar la placa en <a href="https://cart.jlcpcb.com/es/quote?spm=jlcpcb.Public.2006" target="_blank" style="color: var(--accent-color); font-weight: 600;">JLCPCB</a>.</p>
                     <h4 id="proy-sub-3-1" class="proy-subtitulo"><span class="proy-sub-num">3.1</span> Instrucciones para realizar el pedido</h4>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
@@ -4097,7 +4097,7 @@
                 <!-- ETAPA 4: RECEPCIÓN, VERIFICACIÓN Y BOM -->
                 <div id="proy-paso-4" class="kicad-etapa">
                     <div class="kicad-etapa-numero">4</div>
-                    <h3><i class="fa-solid fa-magnifying-glass"></i> Recepción, verificación y lista de componentes</h3>
+                    <h3> Recepción, verificación y lista de componentes</h3>
                     <p>Al recibir las 5 placas fabricadas, antes de soldar cualquier pieza se realizó una inspección física y eléctrica:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Prueba de continuidad inicial:</strong> con el multímetro se comprobó que no existieran cortocircuitos entre pistas vecinas (especialmente entre alimentación y GND) y que las pistas críticas tuvieran continuidad.</li>
@@ -4151,7 +4151,7 @@
                 <!-- ETAPA 5: SOLDADURA -->
                 <div id="proy-paso-5" class="kicad-etapa">
                     <div class="kicad-etapa-numero">5</div>
-                    <h3><i class="fa-solid fa-fire-flame-curved"></i> Soldadura y ensamblaje</h3>
+                    <h3> Soldadura y ensamblaje</h3>
                     <p>Para poblar la PCB de forma limpia y evitar obstáculos físicos con el cautín, se siguió estrictamente el orden de menor a mayor altura y las reglas establecidas en el apartado de <strong>Soldadura</strong>:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Primero componentes pequeños y de menor altura:</strong> resistencias, diodos (<code>1N4007</code>, <code>1N5822</code>), componentes SMD (si aplica), optoacopladores (<code>PC817</code>), transistores (<code>2N2222A</code>), zócalos hembra y la <strong>XIAO RP2040</strong>. Así la altura de los componentes grandes no afecta ni estorba al soldar.</li>
@@ -4182,7 +4182,7 @@
                 <!-- ETAPA 6: PRUEBAS ELÉCTRICAS Y SEGURIDAD -->
                 <div id="proy-paso-6" class="kicad-etapa">
                     <div class="kicad-etapa-numero">6</div>
-                    <h3><i class="fa-solid fa-bolt"></i> Pruebas eléctricas y seguridad</h3>
+                    <h3> Pruebas eléctricas y seguridad</h3>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Pruebas de continuidad (sin energía):</strong> se verificaron todas las soldaduras, componentes y pistas con el multímetro para comprobar continuidad y descartar cortocircuitos o uniones falsas.</li>
                         <li><strong>Prueba en baja tensión (12 V y 5 V):</strong> con una fuente de poder de laboratorio se alimentó la etapa de <strong>12 V</strong> y se comprobó la salida del regulador <strong>LM2596</strong> a <strong>5 V</strong> antes de alimentar los relevadores, la XIAO y los sensores con sus voltajes correspondientes (verificando previamente si el sensor de turbidez trabaja a 3.3 V o 5 V).</li>
@@ -4211,7 +4211,7 @@
                 <!-- ETAPA 7: DISEÑO EN SOLIDWORKS DEL ALIMENTADOR -->
                 <div id="proy-paso-7" class="kicad-etapa">
                     <div class="kicad-etapa-numero">7</div>
-                    <h3><i class="fa-solid fa-cube"></i> Diseño en SolidWorks del contenedor alimentador</h3>
+                    <h3> Diseño en SolidWorks del contenedor alimentador</h3>
                     <p>Se diseñó específicamente en <strong>SolidWorks</strong> un contenedor alimentador adaptado a las medidas y necesidades de la pecera para acoplarse con el motor a pasos y dosificar el alimento de forma ordenada.</p>
                     <div class="kicad-imagen-item">
                         <p><strong>Pieza impresa en 3D:</strong></p>
@@ -4279,7 +4279,7 @@
 <!-- ETAPA 8: PROGRAMACIÓN -->
 <div id="proy-paso-8" class="kicad-etapa">
     <div class="kicad-etapa-numero">8</div>
-    <h3><i class="fa-solid fa-code"></i> Programación de la XIAO</h3>
+    <h3> Programación de la XIAO</h3>
     <p>Se programó la <strong>Seeed Studio XIAO</strong> para leer continuamente el sensor de temperatura <code>DS18B20</code> y el sensor de turbidez, activando el calentador o el filtro mediante los relevadores según los umbrales definidos, y controlando el motor a pasos del alimentador a través del driver <code>DRV8825</code>.</p>
 
     <div class="proy-codigo-box">
@@ -4468,7 +4468,7 @@ function copiarCodigoXiao(boton) {
                 <!-- ETAPA 9: RESULTADOS, GALERÍAS Y EXPO IBERO -->
                 <div id="proy-paso-9" class="kicad-etapa">
                     <div class="kicad-etapa-numero">9</div>
-                    <h3><i class="fa-solid fa-trophy"></i> Resultados y presentación en Expo Ibero</h3>
+                    <h3> Resultados y presentación en Expo Ibero</h3>
                     <p>Cuando el sistema estuvo listo y validado, se presentó en <strong>Expo Ibero</strong>.</p>
                     <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Resultados finales, videos y Expo Ibero</h4>
                     <div class="rehilete-contenedor" data-rehilete="resultados">
