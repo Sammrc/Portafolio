@@ -3815,11 +3815,11 @@
 </style>
 
 <!-- ======================= SECCIÓN PROYECTOS ======================= -->
-<!-- ======================= CSS PROYECTO PECERA ======================= -->
 <style>
 #proyectos .kicad-etapa,
-#proyectos .proy-subtitulo { scroll-margin-top: 100px; }
-
+#proyectos .proy-subtitulo {
+    scroll-margin-top: 100px;
+}
 #proyectos .kicad-etapa h4.proy-subtitulo {
     margin: 26px 0 12px 0;
     padding-top: 14px;
@@ -3829,7 +3829,6 @@
     align-items: center;
     gap: 10px;
 }
-
 #proyectos .proy-sub-num {
     background-color: var(--accent-light);
     color: var(--accent-hover);
@@ -3839,7 +3838,6 @@
     font-weight: 700;
     flex-shrink: 0;
 }
-
 #proyectos .kicad-etapa code {
     background-color: #f3e8ff;
     color: var(--accent-hover);
@@ -3847,7 +3845,6 @@
     border-radius: 5px;
     font-size: 0.88em;
 }
-
 #proyectos .proy-alerta {
     background-color: #fff7ed;
     border: 1.5px solid #fdba74;
@@ -3857,9 +3854,9 @@
     font-size: 0.92rem;
     margin: 18px 0;
 }
-
-#proyectos .proy-alerta strong { color: #c2410c; }
-
+#proyectos .proy-alerta strong {
+    color: #c2410c;
+}
 /* --- TAMAÑO UNIFORME PARA FOTOS Y VIDEOS EN PROYECTOS --- */
 #proyectos .kicad-imagen-slot {
     width: 100%;
@@ -3869,7 +3866,6 @@
     gap: 14px;
     margin: 16px 0;
 }
-
 #proyectos .kicad-imagen-slot img,
 #proyectos .kicad-imagen-slot video,
 #proyectos .kicad-imagen-item img,
@@ -3883,13 +3879,11 @@
     padding: 8px;
     box-sizing: border-box;
 }
-
 #proyectos .kicad-imagen-item {
     width: 100%;
     text-align: center;
 }
-
-.proy-descarga-box {
+#proyectos .proy-descarga-box {
     background-color: #faf5ff;
     border: 1.5px solid var(--border-color);
     border-radius: 16px;
@@ -3901,13 +3895,11 @@
     justify-content: space-between;
     gap: 12px;
 }
-
-.proy-descarga-info {
+#proyectos .proy-descarga-info {
     font-size: 0.9rem;
     color: var(--text-color);
 }
-
-.btn-descarga-archivo {
+#proyectos .btn-descarga-archivo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -3921,11 +3913,9 @@
     box-shadow: 0 2px 8px rgba(91, 33, 182, 0.2);
     transition: background-color 0.25s ease;
 }
-
-.btn-descarga-archivo:hover {
+#proyectos .btn-descarga-archivo:hover {
     background-color: var(--accent-hover);
 }
-
 /* --- CARRUSEL / REHILETE DE FOTOS Y VIDEOS --- */
 #proyectos .rehilete-contenedor {
     position: relative;
@@ -3936,14 +3926,15 @@
     margin: 18px 0 28px 0;
     overflow: hidden;
 }
-
 #proyectos .rehilete-pista {
     display: flex;
+    width: 100%;
     transition: transform 0.4s ease-in-out;
 }
-
 #proyectos .rehilete-slide {
     min-width: 100%;
+    max-width: 100%;
+    flex-shrink: 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -3951,7 +3942,6 @@
     justify-content: center;
     gap: 10px;
 }
-
 #proyectos .rehilete-slide img,
 #proyectos .rehilete-slide video {
     width: 100%;
@@ -3963,7 +3953,6 @@
     padding: 8px;
     box-sizing: border-box;
 }
-
 #proyectos .rehilete-caption {
     font-size: 0.88rem;
     font-weight: 600;
@@ -3971,14 +3960,12 @@
     text-align: center;
     margin: 0;
 }
-
 #proyectos .rehilete-controles {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 12px;
 }
-
 #proyectos .rehilete-btn {
     background-color: var(--accent-color);
     color: #ffffff;
@@ -3990,14 +3977,69 @@
     font-size: 0.85rem;
     transition: background-color 0.25s ease;
 }
-
-#proyectos .rehilete-btn:hover { background-color: var(--accent-hover); }
-
+#proyectos .rehilete-btn:hover {
+    background-color: var(--accent-hover);
+}
 #proyectos .rehilete-indicador {
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--accent-color);
 }
+/* --- BLOQUE DE CÓDIGO (FONDO NEGRO + SINTAXIS COLOREADA) --- */
+#proyectos .proy-codigo-box {
+    background-color: #000000;
+    color: #f8fafc;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    margin: 16px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(91, 33, 182, 0.15);
+}
+#proyectos .proy-codigo-header {
+    background-color: #0d0d0d;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #262626;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+#proyectos .btn-copiar-codigo {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.25s ease;
+}
+#proyectos .btn-copiar-codigo:hover {
+    background-color: var(--accent-hover);
+}
+#proyectos .proy-codigo-box pre {
+    background-color: #000000;
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #f8fafc;
+}
+#proyectos .tok-comment { color: #6a9955; font-style: italic; }
+#proyectos .tok-preproc { color: #c586c0; }
+#proyectos .tok-keyword { color: #569cd6; }
+#proyectos .tok-type    { color: #4ec9b0; }
+#proyectos .tok-string  { color: #ce9178; }
+#proyectos .tok-number  { color: #b5cea8; }
+#proyectos .tok-func    { color: #dcdcaa; }
 
 @media (max-width: 600px) {
     #proyectos .kicad-imagen-slot img,
@@ -4011,7 +4053,6 @@
 }
 </style>
 
-<!-- ======================= SECCIÓN PROYECTOS ======================= -->
 <section id="proyectos" class="page-section">
     <div class="trabajos-banner">
         <h2>Proyecto: pecera automática</h2>
@@ -4025,29 +4066,27 @@
                 <p class="kicad-pastilla-centrada">
                     Control automático de <strong>temperatura</strong> (calentador), <strong>turbidez</strong> (filtro) y <strong>alimentación</strong> (motor a pasos) gestionado por una <strong>Seeed Studio XIAO</strong>.
                 </p>
-               
 
                 <!-- ETAPA 1: MULTISIM -->
                 <div id="proy-paso-1" class="kicad-etapa kicad-etapa-primera">
                     <div class="kicad-etapa-numero">1</div>
-                    <h3> Diseño y simulación en Multisim</h3>
+                    <h3>Diseño y simulación en Multisim</h3>
                     <p>Antes de pasar al diseño de la tarjeta física, se validó el comportamiento lógico y eléctrico del circuito en <strong>Multisim</strong>. Se simularon las etapas de aislamiento con optoacopladores (<code>PC817</code>), el disparo de los transistores <code>2N2222A</code> para activar las bobinas de los relevadores, los diodos (<code>1N4007</code>) y el acondicionamiento de señal para la lectura analógica de la XIAO, verificando con cuidado el voltaje real de operación de los sensores.</p>
                     <div class="kicad-imagen-item">
-                            <img src="img/PROY_MULTISIM_PCB.jpeg" alt="Diseño de la PCB en Multisim">
-                        </div>
+                        <img src="img/PROY_MULTISIM_PCB.jpeg" alt="Diseño de la PCB en Multisim">
+                    </div>
                     <div class="proy-descarga-box">
                         <span class="proy-descarga-info"><i class="fa-solid fa-file-circuit-board"></i> <strong>Archivos de Multisim:</strong> descarga el esquemático de diseño en Multisim.</span>
                         <a href="Archivos/Proyecto P.ms14" download="Proyecto P.ms14" class="btn-descarga-archivo">
                             <i class="fa-solid fa-download"></i> Descargar archivos Multisim
                         </a>
                     </div>
-                    
                 </div>
 
                 <!-- ETAPA 2: ALTIUM -->
                 <div id="proy-paso-2" class="kicad-etapa">
                     <div class="kicad-etapa-numero">2</div>
-                    <h3> Diseño de PCB en Altium Designer</h3>
+                    <h3>Diseño de PCB en Altium Designer</h3>
                     <p>Con el circuito validado, se capturó el esquemático completo en <strong>Altium Designer</strong>, se asignaron las huellas correspondientes a cada componente y se realizó el ruteado de pistas separando la etapa de control (5 V / 12 V) de la etapa de potencia (127 V CA).</p>
                     <p>Posteriormente se ejecutó el <strong>DRC</strong> para confirmar cero errores de aislamiento o pistas sin conectar, y se exportaron los archivos <strong>Gerber</strong> y <strong>NC Drill</strong> comprimidos en un archivo <code>.zip</code>.</p>
                     <div class="kicad-imagen-par">
@@ -4071,7 +4110,7 @@
                 <!-- ETAPA 3: FABRICACIÓN EN JLCPCB -->
                 <div id="proy-paso-3" class="kicad-etapa">
                     <div class="kicad-etapa-numero">3</div>
-                    <h3> Fabricación de la PCB en China (JLCPCB)</h3>
+                    <h3>Fabricación de la PCB en China (JLCPCB)</h3>
                     <p>Para obtener un acabado profesional con máscara antisoldante, serigrafía y perforaciones metalizadas, se mandó a fabricar la placa en <a href="https://cart.jlcpcb.com/es/quote?spm=jlcpcb.Public.2006" target="_blank" style="color: var(--accent-color); font-weight: 600;">JLCPCB</a>.</p>
                     <h4 id="proy-sub-3-1" class="proy-subtitulo"><span class="proy-sub-num">3.1</span> Instrucciones para realizar el pedido</h4>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
@@ -4103,7 +4142,7 @@
                 <!-- ETAPA 4: RECEPCIÓN, VERIFICACIÓN Y BOM -->
                 <div id="proy-paso-4" class="kicad-etapa">
                     <div class="kicad-etapa-numero">4</div>
-                    <h3> Recepción, verificación y lista de componentes</h3>
+                    <h3>Recepción, verificación y lista de componentes</h3>
                     <p>Al recibir las 5 placas fabricadas, antes de soldar cualquier pieza se realizó una inspección física y eléctrica:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Prueba de continuidad inicial:</strong> con el multímetro se comprobó que no existieran cortocircuitos entre pistas vecinas (especialmente entre alimentación y GND) y que las pistas críticas tuvieran continuidad.</li>
@@ -4157,53 +4196,66 @@
                 <!-- ETAPA 5: SOLDADURA -->
                 <div id="proy-paso-5" class="kicad-etapa">
                     <div class="kicad-etapa-numero">5</div>
-                    <h3> Soldadura y ensamblaje</h3>
+                    <h3>Soldadura y ensamblaje</h3>
                     <p>Para poblar la PCB de forma limpia y evitar obstáculos físicos con el cautín, se siguió estrictamente el orden de menor a mayor altura y las reglas establecidas en el apartado de <strong>Soldadura</strong>:</p>
                     <ul class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Primero componentes pequeños y de menor altura:</strong> resistencias, diodos (<code>1N4007</code>, <code>1N5822</code>), componentes SMD (si aplica), optoacopladores (<code>PC817</code>), transistores (<code>2N2222A</code>), zócalos hembra y la <strong>XIAO RP2040</strong>. Así la altura de los componentes grandes no afecta ni estorba al soldar.</li>
                         <li><strong>Después componentes altos:</strong> capacitores electrolíticos, conector JST, portafusible, relevadores (<code>K1</code>, <code>K2</code>) y borneras de tornillo (<code>J3–J8</code>).</li>
                         <li><strong>Reglas del apartado de soldadura:</strong> limpieza previa con alcohol isopropílico, uso de flux, temperatura controlada del cautín, respeto de polaridad e inspección visual de cada unión.</li>
                     </ul>
-
-                         <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Proceso</h4>
-                    <div class="rehilete-contenedor" data-rehilete="resultados">
+                    <h4 id="proy-sub-5-1" class="proy-subtitulo"><span class="proy-sub-num">5.1</span> Proceso</h4>
+                    <div class="rehilete-contenedor" data-rehilete="soldadura">
                         <div class="rehilete-pista">
                             <div class="rehilete-slide">
                                 <video controls muted playsinline>
-                            <source src="Videos/PROY_SOLDADURA.mp4" type="video/mp4">
-                            Tu navegador no soporta video HTML5.
-                        </video>
+                                    <source src="Videos/PROY_SOLDADURA.mp4" type="video/mp4">
+                                    Tu navegador no soporta video HTML5.
+                                </video>
+                                <p class="rehilete-caption">Soldadura 1</p>
                             </div>
-                                <div class="rehilete-slide">
-                              <img src="img/PROY_SOLDADURA2.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_SOLDADURA2.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                                <p class="rehilete-caption">Soldadura 2</p>
                             </div>
-                                <div class="rehilete-slide">
-                        <img src="img/PROY_SOLDADURA3.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_SOLDADURA3.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                                <p class="rehilete-caption">Soldadura 3</p>
                             </div>
-                                <div class="rehilete-slide">
-                         <video controls muted playsinline>
-                            <source src="Videos/PROY_SOLDADURA4.1.mp4" type="video/mp4">
-                            Tu navegador no soporta video HTML5.
-                        </video>
+                            <div class="rehilete-slide">
+                                <video controls muted playsinline>
+                                    <source src="Videos/PROY_SOLDADURA4.1.mp4" type="video/mp4">
+                                    Tu navegador no soporta video HTML5.
+                                </video>
+                                <p class="rehilete-caption">Soldadura 4</p>
                             </div>
-                                <div class="rehilete-slide">
-                         <video controls muted playsinline>
-                            <source src="Videos/PROY_SOLDADURA5.mp4" type="video/mp4">
-                            Tu navegador no soporta video HTML5.
-                        </video>
+                            <div class="rehilete-slide">
+                                <video controls muted playsinline>
+                                    <source src="Videos/PROY_SOLDADURA5.mp4" type="video/mp4">
+                                    Tu navegador no soporta video HTML5.
+                                </video>
+                                <p class="rehilete-caption">Soldadura 5</p>
                             </div>
-                                <div class="rehilete-slide">
-                        <img src="img/PROY_SOLDADURA6.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_SOLDADURA6.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                                <p class="rehilete-caption">Soldadura 6</p>
                             </div>
-                                <div class="rehilete-slide">
-                         <img src="img/PROY_SOLDADURA4.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                            <div class="rehilete-slide">
+                                <img src="img/PROY_SOLDADURA4.jpeg" alt="Proceso de soldadura de componentes en la PCB">
+                                <p class="rehilete-caption">Soldadura 7</p>
                             </div>
+                        </div>
+                        <div class="rehilete-controles">
+                            <button type="button" class="rehilete-btn" onclick="moverRehilete('soldadura', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                            <span class="rehilete-indicador" id="ind-soldadura">1 / 7</span>
+                            <button type="button" class="rehilete-btn" onclick="moverRehilete('soldadura', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ETAPA 6: PRUEBAS ELÉCTRICAS Y SEGURIDAD -->
                 <div id="proy-paso-6" class="kicad-etapa">
                     <div class="kicad-etapa-numero">6</div>
-                    <h3> Pruebas eléctricas y seguridad</h3>
+                    <h3>Pruebas eléctricas y seguridad</h3>
                     <ol class="kicad-pasos-lista" style="font-size: 0.95rem;">
                         <li><strong>Pruebas de continuidad (sin energía):</strong> se verificaron todas las soldaduras, componentes y pistas con el multímetro para comprobar continuidad y descartar cortocircuitos o uniones falsas.</li>
                         <li><strong>Prueba en baja tensión (12 V y 5 V):</strong> con una fuente de poder de laboratorio se alimentó la etapa de <strong>12 V</strong> y se comprobó la salida del regulador <strong>LM2596</strong> a <strong>5 V</strong> antes de alimentar los relevadores, la XIAO y los sensores con sus voltajes correspondientes (verificando previamente si el sensor de turbidez trabaja a 3.3 V o 5 V).</li>
@@ -4225,14 +4277,13 @@
                             Tu navegador no soporta video HTML5.
                         </video>
                         <img src="img/PROY_PRUEBAS.jpeg" alt="Pruebas eléctricas con fuente de poder sobre superficie aislante">
-
                     </div>
                 </div>
 
                 <!-- ETAPA 7: DISEÑO EN SOLIDWORKS DEL ALIMENTADOR -->
                 <div id="proy-paso-7" class="kicad-etapa">
                     <div class="kicad-etapa-numero">7</div>
-                    <h3> Diseño en SolidWorks del contenedor alimentador</h3>
+                    <h3>Diseño en SolidWorks del contenedor alimentador</h3>
                     <p>Se diseñó específicamente en <strong>SolidWorks</strong> un contenedor alimentador adaptado a las medidas y necesidades de la pecera para acoplarse con el motor a pasos y dosificar el alimento de forma ordenada.</p>
                     <div class="kicad-imagen-item">
                         <p><strong>Pieza impresa en 3D:</strong></p>
@@ -4246,110 +4297,48 @@
                     </div>
                 </div>
 
-            <!-- ======================= CSS BLOQUE DE CÓDIGO ======================= -->
-<style>
-.proy-codigo-box {
-    background-color: #000000;
-    color: #f8fafc;
-    border: 2px solid var(--border-color);
-    border-radius: 16px;
-    margin: 16px 0;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(91, 33, 182, 0.15);
-}
-.proy-codigo-header {
-    background-color: #111111;
-    padding: 10px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #2e2e2e;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #e9d5ff;
-}
-.btn-copiar-codigo {
-    background-color: var(--accent-color);
-    color: #ffffff;
-    border: none;
-    padding: 6px 14px;
-    border-radius: 14px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background-color 0.25s ease;
-}
-.btn-copiar-codigo:hover {
-    background-color: var(--accent-hover);
-}
-.proy-codigo-box pre {
-    background-color: #000000;
-    margin: 0;
-    padding: 16px;
-    overflow-x: auto;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.84rem;
-    line-height: 1.5;
-    color: #f8fafc;
-}
-</style>
-
-<!-- ETAPA 8: PROGRAMACIÓN -->
-<div id="proy-paso-8" class="kicad-etapa">
-    <div class="kicad-etapa-numero">8</div>
-    <h3> Programación de la XIAO</h3>
-    <p>Se programó la <strong>Seeed Studio XIAO</strong> para leer continuamente el sensor de temperatura <code>DS18B20</code> y el sensor de turbidez, activando el calentador o el filtro mediante los relevadores según los umbrales definidos, y controlando el motor a pasos del alimentador a través del driver <code>DRV8825</code>.</p>
-
-    <div class="proy-codigo-box">
-        <div class="proy-codigo-header">
-            <span><i class="fa-solid fa-microchip"></i> Código principal (.ino)</span>
-            <button type="button" class="btn-copiar-codigo" onclick="copiarCodigoXiao(this)">
-                <i class="fa-regular fa-copy"></i> Copiar código
-            </button>
-        </div>
-        <pre><code id="codigo-xiao">#include &lt;OneWire.h&gt;
+                <!-- ETAPA 8: PROGRAMACIÓN -->
+                <div id="proy-paso-8" class="kicad-etapa">
+                    <div class="kicad-etapa-numero">8</div>
+                    <h3>Programación de la XIAO</h3>
+                    <p>Se programó la <strong>Seeed Studio XIAO</strong> para leer continuamente el sensor de temperatura <code>DS18B20</code> y el sensor de turbidez, activando el calentador o el filtro mediante los relevadores según los umbrales definidos, y controlando el motor a pasos del alimentador a través del driver <code>DRV8825</code>.</p>
+                    <div class="proy-codigo-box">
+                        <div class="proy-codigo-header">
+                            <span><i class="fa-solid fa-microchip"></i> Código principal (.ino)</span>
+                            <button type="button" class="btn-copiar-codigo" onclick="copiarCodigoXiao(this)">
+                                <i class="fa-regular fa-copy"></i> Copiar código
+                            </button>
+                        </div>
+                        <pre><code id="codigo-xiao">#include &lt;OneWire.h&gt;
 #include &lt;DallasTemperature.h&gt;
-
 // --- Pines de sensores según el esquemático ---
 const int PIN_TEMP_DS18B20 = 3;  // GPIO3 (DS18B20)
 const int PIN_TURBIDEZ     = 1;  // GPIO1 (entrada analógica de turbidez)
-
 // --- Pines de relevadores según el esquemático ---
 const int PIN_FILTRO     = 5;    // GPIO5 -&gt; K1 -&gt; filtro
 const int PIN_CALENTADOR = 4;    // GPIO4 -&gt; K2 -&gt; calentador
-
 // --- Pines del driver DRV8825 según el esquemático ---
 const int PIN_STEP = 43;         // GPIO43 -&gt; STEP
 const int PIN_DIR  = 44;         // GPIO44 -&gt; DIR
-
 // 'true' si los relés activan con LOW o 'false' si activan con HIGH
 const bool RELE_ACTIVO_EN_BAJO = false;
-
 // 'true' para mantener el filtro encendido de forma continua
 const bool FILTRO_SIEMPRE_CONTINUO = true;
-
 // --- Umbrales de control ---
 const float TEMP_MIN_ENCENDER_CALENTADOR = 25.0; // °C
 const float TEMP_MAX_APAGAR_CALENTADOR   = 26.0; // °C
 const int   UMBRAL_TURBIDEZ_ADC          = 2200; // Lectura ADC de referencia
-
 // --- Configuración del alimentador (motor a pasos + DRV8825) ---
 const long          PASOS_POR_DOSIS        = 512;          // Ajustar según micropasos y cavidad
 const unsigned long RETARDO_PULSO_US       = 1800;         // Microsegundos entre pulsos
 const unsigned long INTERVALO_ALIMENTAR_MS = 30000UL;      // 30 s en prueba; ajustar a horas en operación
 const bool          REGRESAR_AL_TERMINAR   = true;         // Regresa a posición inicial tras dispensar
-
 OneWire oneWire(PIN_TEMP_DS18B20);
 DallasTemperature sensors(&amp;oneWire);
-
 bool estadoFiltroActual         = false;
 bool estadoCalentadorActual     = false;
 bool direccionAlimentadorActual = true;
 unsigned long ultimaAlimentacionMs = 0;
-
 void escribirRele(int pin, bool encender) {
   if (pin &lt; 0) return;
   if (RELE_ACTIVO_EN_BAJO) {
@@ -4358,14 +4347,11 @@ void escribirRele(int pin, bool encender) {
     digitalWrite(pin, encender ? HIGH : LOW);
   }
 }
-
 void aplicarActuadores(bool filtroOn, bool calentadorOn) {
   bool filtroFinal = FILTRO_SIEMPRE_CONTINUO ? true : filtroOn;
   bool calentadorSeguro = calentadorOn &amp;&amp; filtroFinal;
-
   estadoFiltroActual     = filtroFinal;
   estadoCalentadorActual = calentadorSeguro;
-
   if (!calentadorSeguro) {
     escribirRele(PIN_CALENTADOR, false);
     escribirRele(PIN_FILTRO, filtroFinal);
@@ -4374,11 +4360,9 @@ void aplicarActuadores(bool filtroOn, bool calentadorOn) {
     escribirRele(PIN_CALENTADOR, true);
   }
 }
-
 void moverMotorPasos(long pasos, bool sentidoHorario) {
   digitalWrite(PIN_DIR, sentidoHorario ? HIGH : LOW);
   delayMicroseconds(50);
-
   for (long i = 0; i &lt; pasos; i++) {
     digitalWrite(PIN_STEP, HIGH);
     delayMicroseconds(RETARDO_PULSO_US);
@@ -4386,30 +4370,24 @@ void moverMotorPasos(long pasos, bool sentidoHorario) {
     delayMicroseconds(RETARDO_PULSO_US);
   }
 }
-
 void ejecutarCicloAlimentador() {
   Serial.println("Alimentador: girando para dispensar...");
   moverMotorPasos(PASOS_POR_DOSIS, direccionAlimentadorActual);
   delay(400);
-
   if (REGRESAR_AL_TERMINAR) {
     Serial.println("Alimentador: regresando a posicion inicial...");
     moverMotorPasos(PASOS_POR_DOSIS, !direccionAlimentadorActual);
   } else {
     direccionAlimentadorActual = !direccionAlimentadorActual;
   }
-
   Serial.println("Alimentador: ciclo listo.");
 }
-
 void actualizarSensoresYActuadores() {
   sensors.requestTemperatures();
   float tempC = sensors.getTempCByIndex(0);
   int turbidezRaw = analogRead(PIN_TURBIDEZ);
-
   bool tempValida = (tempC &gt; -55.0 &amp;&amp; tempC &lt; 125.0);
   bool quiereFiltro = FILTRO_SIEMPRE_CONTINUO || (!tempValida) || (turbidezRaw &gt;= UMBRAL_TURBIDEZ_ADC);
-
   bool quiereCalentador = estadoCalentadorActual;
   if (!tempValida) {
     quiereCalentador = false;
@@ -4418,9 +4396,7 @@ void actualizarSensoresYActuadores() {
   } else if (tempC &gt;= TEMP_MAX_APAGAR_CALENTADOR) {
     quiereCalentador = false;
   }
-
   aplicarActuadores(quiereFiltro, quiereCalentador);
-
   Serial.print("Temp: ");
   if (tempValida) {
     Serial.print(tempC, 2);
@@ -4435,70 +4411,46 @@ void actualizarSensoresYActuadores() {
   Serial.print(" | Calentador: ");
   Serial.println(estadoCalentadorActual ? "ON" : "OFF");
 }
-
 void setup() {
   Serial.begin(115200);
   delay(1000);
   Serial.println("Sistema iniciado: Sensores + Reles + Alimentador (GPIO43/GPIO44)");
-
   sensors.begin();
-
   pinMode(PIN_FILTRO, OUTPUT);
   pinMode(PIN_CALENTADOR, OUTPUT);
   pinMode(PIN_STEP, OUTPUT);
   pinMode(PIN_DIR, OUTPUT);
-
   digitalWrite(PIN_STEP, LOW);
   digitalWrite(PIN_DIR, LOW);
-
   aplicarActuadores(true, false);
-
   // Prueba inicial corta al arrancar para verificar el motor
   ejecutarCicloAlimentador();
   ultimaAlimentacionMs = millis();
 }
-
 void loop() {
   actualizarSensoresYActuadores();
-
   unsigned long ahora = millis();
   if (ahora - ultimaAlimentacionMs &gt;= INTERVALO_ALIMENTAR_MS) {
     ultimaAlimentacionMs = ahora;
     ejecutarCicloAlimentador();
   }
-
   delay(2000);
 }</code></pre>
-    </div>
-</div>
-
-<!-- ======================= JS BOTÓN COPIAR CÓDIGO ======================= -->
-<script>
-function copiarCodigoXiao(boton) {
-    const codigo = document.getElementById('codigo-xiao').innerText;
-    navigator.clipboard.writeText(codigo).then(() => {
-        const textoOriginal = boton.innerHTML;
-        boton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
-        setTimeout(() => {
-            boton.innerHTML = textoOriginal;
-        }, 2000);
-    });
-}
-</script>
+                    </div>
+                </div>
 
                 <!-- ETAPA 9: RESULTADOS, GALERÍAS Y EXPO IBERO -->
                 <div id="proy-paso-9" class="kicad-etapa">
                     <div class="kicad-etapa-numero">9</div>
-                    <h3> Resultados y presentación en Expo Ibero</h3>
+                    <h3>Resultados y presentación en Expo Ibero</h3>
                     <p>Cuando el sistema estuvo listo y validado, se presentó en <strong>Expo Ibero</strong>.</p>
-                    <h4 id="proy-sub-9-2" class="proy-subtitulo"><span class="proy-sub-num">9.2</span> Resultados finales, videos y Expo Ibero</h4>
+                    <h4 id="proy-sub-9-1" class="proy-subtitulo"><span class="proy-sub-num">9.1</span> Resultados finales, videos y Expo Ibero</h4>
                     <div class="rehilete-contenedor" data-rehilete="resultados">
                         <div class="rehilete-pista">
                             <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_2.jpeg" alt="Desarrollo 1">
                                 <p class="rehilete-caption">Foto</p>
                             </div>
-
                             <div class="rehilete-slide">
                                 <video controls muted playsinline>
                                     <source src="Videos/PROY_DEV_3.mp4" type="video/mp4">
@@ -4506,21 +4458,21 @@ function copiarCodigoXiao(boton) {
                                 </video>
                                 <p class="rehilete-caption">Video</p>
                             </div>
-                                <div class="rehilete-slide">
+                            <div class="rehilete-slide">
                                 <video controls muted playsinline>
                                     <source src="Videos/PROY_DEV_4.mp4" type="video/mp4">
                                     Tu navegador no soporta video HTML5.
                                 </video>
                                 <p class="rehilete-caption">Video</p>
                             </div>
-                                <div class="rehilete-slide">
+                            <div class="rehilete-slide">
                                 <img src="img/PROY_DEV_1.jpeg" alt="Desarrollo 2">
                                 <p class="rehilete-caption">Foto</p>
                             </div>
                         </div>
                         <div class="rehilete-controles">
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', -1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
-                            <span class="rehilete-indicador" id="ind-resultados">1 / 3</span>
+                            <span class="rehilete-indicador" id="ind-resultados">1 / 4</span>
                             <button type="button" class="rehilete-btn" onclick="moverRehilete('resultados', 1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
@@ -4546,14 +4498,19 @@ function copiarCodigoXiao(boton) {
                         <li><a href="#proyectos" data-destino="proy-sub-4-1">4.1 Tabla de componentes</a></li>
                     </ul>
                 </li>
-                <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-5"><span class="indice-num">5</span> Soldadura</a></li>
+                <li>
+                    <a href="#proyectos" class="indice-paso" data-destino="proy-paso-5"><span class="indice-num">5</span> Soldadura</a>
+                    <ul class="indice-sub">
+                        <li><a href="#proyectos" data-destino="proy-sub-5-1">5.1 Proceso</a></li>
+                    </ul>
+                </li>
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-6"><span class="indice-num">6</span> Pruebas y seguridad</a></li>
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-7"><span class="indice-num">7</span> SolidWorks alimentador</a></li>
                 <li><a href="#proyectos" class="indice-paso" data-destino="proy-paso-8"><span class="indice-num">8</span> Programación XIAO</a></li>
                 <li>
                     <a href="#proyectos" class="indice-paso" data-destino="proy-paso-9"><span class="indice-num">9</span> Resultados y Expo Ibero</a>
                     <ul class="indice-sub">
-                        <li><a href="#proyectos" data-destino="proy-sub-9-2">9.2 Resultados y videos</a></li>
+                        <li><a href="#proyectos" data-destino="proy-sub-9-1">9.1 Resultados y videos</a></li>
                     </ul>
                 </li>
             </ul>
@@ -4561,9 +4518,66 @@ function copiarCodigoXiao(boton) {
     </div>
 </section>
 
-<!-- ======================= JS PROYECTO PECERA ======================= -->
 <script>
-const estadoRehiletes = { desarrollo: 0, resultados: 0 };
+function copiarCodigoXiao(boton) {
+    const elementoCodigo = document.getElementById('codigo-xiao');
+    const codigoLimpio = elementoCodigo.textContent;
+    navigator.clipboard.writeText(codigoLimpio).then(() => {
+        const textoOriginal = boton.innerHTML;
+        boton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
+        setTimeout(() => {
+            boton.innerHTML = textoOriginal;
+        }, 2000);
+    });
+}
+
+function resaltarCodigoCpp() {
+    const el = document.getElementById('codigo-xiao');
+    if (!el || el.dataset.resaltado === '1') return;
+
+    const texto = el.textContent;
+    const escaparHtml = (s) => s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const patron = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#\s*(?:include|define|ifdef|ifndef|endif|pragma)[^\n]*|"(?:\\.|[^"\\])*"|\b(?:const|if|else|for|while|return|true|false)\b|\b(?:int|long|float|bool|void|unsigned)\b|\b\d+(?:\.\d+)?(?:UL|u|L)?\b|\b([A-Za-z_]\w*)(?=\s*\()/g);
+
+    let ultimoIndice = 0;
+    let resultado = '';
+    let match;
+
+    while ((match = patron.exec(texto)) !== null) {
+        resultado += escaparHtml(texto.slice(ultimoIndice, match.index));
+        const token = match[0];
+
+        if (token.startsWith('//') || token.startsWith('/*')) {
+            resultado += `<span class="tok-comment">${escaparHtml(token)}</span>`;
+        } else if (token.startsWith('#')) {
+            resultado += `<span class="tok-preproc">${escaparHtml(token)}</span>`;
+        } else if (token.startsWith('"')) {
+            resultado += `<span class="tok-string">${escaparHtml(token)}</span>`;
+        } else if (/^(const|if|else|for|while|return|true|false)$/.test(token)) {
+            resultado += `<span class="tok-keyword">${escaparHtml(token)}</span>`;
+        } else if (/^(int|long|float|bool|void|unsigned)$/.test(token)) {
+            resultado += `<span class="tok-type">${escaparHtml(token)}</span>`;
+        } else if (/^\d/.test(token)) {
+            resultado += `<span class="tok-number">${escaparHtml(token)}</span>`;
+        } else if (match[1]) {
+            resultado += `<span class="tok-func">${escaparHtml(token)}</span>`;
+        } else {
+            resultado += escaparHtml(token);
+        }
+
+        ultimoIndice = patron.lastIndex;
+    }
+
+    resultado += escaparHtml(texto.slice(ultimoIndice));
+    el.innerHTML = resultado;
+    el.dataset.resaltado = '1';
+}
+
+const estadoRehiletes = { soldadura: 0, resultados: 0 };
 
 function sincronizarRehiletes() {
     document.querySelectorAll('#proyectos .rehilete-contenedor').forEach(function (contenedor) {
@@ -4590,6 +4604,7 @@ function moverRehilete(id, direccion) {
 }
 
 (function () {
+    resaltarCodigoCpp();
     sincronizarRehiletes();
     const seccion = document.getElementById('proyectos');
     if (!seccion) return;
